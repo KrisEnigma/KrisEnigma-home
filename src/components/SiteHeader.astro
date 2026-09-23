@@ -1,0 +1,141 @@
+---
+import Logo from "./Logo.astro";
+import LangToggle from "./LangToggle.astro";
+import { getLangFromUrl, useTranslations } from "../i18n/utils";
+
+interface Props {
+  variant?: "full" | "landing";
+}
+const { variant = "full" } = Astro.props;
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const prefix = lang === "en" ? "/en" : "";
+const path = Astro.url.pathname.replace(/\/$/, "");
+const isActive = (slug: string) => path.endsWith(`/${slug}`);
+
+const links = [
+  { slug: "creator", label: t("nav.creator"), tone: "creator" },
+  { slug: "pro", label: t("nav.pro"), tone: "pro" },
+  { slug: "contact", label: t("nav.contact"), tone: "neutral" },
+];
+---
+
+<header class:list={["site-header", `site-header--${variant}`]} data-site-header>
+  <div class="site-header-inner">
+    {variant === "full" && (
+      <a href={`${prefix}/`} class="site-brand" aria-label={t("nav.home")}>
+        <Logo size="site-brand-logo" />
+      </a>
+    )}
+
+    <nav class="site-nav" aria-label="Main">
+      {(variant === "full" ? links : links.filter((l) => l.slug === "contact")).map((l) => (
+        <a
+          href={`${prefix}/${l.slug}`}
+          class:list={["site-nav-link", `tone-${l.tone}`, { "is-active": isActive(l.slug) }]}
+          aria-current={isActive(l.slug) ? "page" : undefined}
+        >
+          {l.label}
+        </a>
+      ))}
+    </nav>
+
+    <div class="site-lang">
+      <LangToggle />
+    </div>
+  </div>
+</header>
+
+<script is:inline>
+  (function () {
+    var h = document.querySelector('[data-site-header]');
+    if (!h) return;
+    var on = function () { h.toggleAttribute('data-scrolled', window.scrollY > 24); };
+    on();
+    window.addEventListener('scroll', on, { passive: true });
+  })();
+</script>
+
+<style>
+  .site-header {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 50;
+    transition: background 0.4s ease, border-color 0.4s ease, backdrop-filter 0.4s ease;
+    border-bottom: 1px solid transparent;
+  }
+  .site-header::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 -24px 0;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(to bottom, rgba(7, 9, 13, 0.7), transparent);
+    transition: opacity 0.4s;
+  }
+  .site-header[data-scrolled]::before { opacity: 0; }
+  .site-header[data-scrolled] {
+    background: rgba(7, 9, 13, 0.62);
+    backdrop-filter: blur(16px) saturate(1.2);
+    -webkit-backdrop-filter: blur(16px) saturate(1.2);
+    border-bottom-color: var(--kris-glass-border);
+  }
+  .site-header-inner {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 14px clamp(18px, 4vw, 40px);
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .site-header--landing .site-header-inner { justify-content: flex-end; }
+  .site-brand {
+    text-decoration: none;
+    margin-right: auto;
+    display: inline-flex;
+    padding: 6px 0;
+    transition: opacity 0.25s;
+  }
+  .site-brand:hover { opacity: 0.8; }
+  :global(.site-brand-logo) { font-size: 1.35rem; }
+
+  .site-nav { display: flex; align-items: center; gap: 4px; }
+  .site-nav-link {
+    position: relative;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--kris-muted);
+    text-decoration: none;
+    padding: 8px 12px;
+    border-radius: 8px;
+    transition: color 0.25s, background 0.25s;
+  }
+  .site-nav-link::after {
+    content: "";
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: 3px;
+    height: 1px;
+    background: var(--tone);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .tone-creator { --tone: var(--kris-primary); }
+  .tone-pro { --tone: var(--pro-ink); }
+  .tone-neutral { --tone: var(--kris-text); }
+  .site-nav-link:hover { color: var(--kris-text); }
+  .site-nav-link:hover::after,
+  .site-nav-link.is-active::after { transform: scaleX(1); }
+  .site-nav-link.is-active { color: var(--kris-text); }
+
+  @media (max-width: 640px) {
+    .site-header-inner { flex-wrap: wrap; row-gap: 4px; padding-top: 10px; padding-bottom: 8px; }
+    .site-header--full .site-nav { order: 3; justify-content: space-between; margin: 0 -12px; width: calc(100% + 24px); }
+    .site-header--landing .site-nav { order: 0; }
+    .site-nav-link { font-size: 12px; padding: 8px 12px; }
+    :global(.site-brand-logo) { font-size: 1.2rem; }
+  }
+</style>

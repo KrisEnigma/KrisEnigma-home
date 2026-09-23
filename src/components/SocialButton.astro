@@ -2,62 +2,75 @@
 export interface Props {
   href: string;
   ariaLabel: string;
-  children: any;
+  children?: any;
   class?: string;
 }
 
 const { href, ariaLabel, class: additionalClasses } = Astro.props;
+const isExternal = /^https?:/.test(href);
 ---
 
 <a
   href={href}
-  target="_blank"
-  rel="noopener noreferrer"
-  class={`social-button group relative ${additionalClasses || ""}`}
+  target={isExternal ? "_blank" : undefined}
+  rel={isExternal ? "noopener noreferrer" : undefined}
+  class={`social-button ${additionalClasses || ""}`.trim()}
   aria-label={ariaLabel}
-  tabindex="0"
+  data-track="social_click"
+  data-label={ariaLabel.toLowerCase()}
 >
-  <!-- Icon container -->
-  <div
-    class="relative p-3 rounded-full glass-bg border border-white/20 group-hover:border-theme-primary/50"
+  <svg
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.75"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
   >
-    <svg
-      class="h-6 w-6 group-hover:text-theme-primary text-white"
-      preserveAspectRatio="xMinYMin"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="2"
-      stroke-linecap="round"
-      stroke-linejoin="round"
-    >
-      <title>{ariaLabel}</title>
-      <slot />
-    </svg>
-  </div>
-
-  <!-- Tooltip -->
-  <div
-    class="tooltip absolute -top-12 left-1/2 transform -translate-x-1/2 px-3 py-1 bg-black/80 text-white text-sm rounded-lg opacity-0 group-hover:opacity-100 pointer-events-none whitespace-nowrap z-10"
-  >
-    {ariaLabel}
-    <div
-      class="absolute top-full left-1/2 transform -translate-x-1/2 w-0 h-0 border-l-4 border-r-4 border-t-4 border-transparent border-t-black/80"
-    >
-    </div>
-  </div>
+    <slot />
+  </svg>
+  <span class="social-label">{ariaLabel}</span>
 </a>
 
 <style>
   .social-button {
-    @apply relative inline-flex;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: var(--kris-radius);
+    color: var(--kris-muted);
+    background: var(--kris-glass);
+    border: 1px solid var(--kris-glass-border);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transition: color 0.25s, border-color 0.25s, background 0.25s, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
   }
-
-  .social-button:focus {
-    @apply outline-none;
+  .social-button svg { width: 19px; height: 19px; }
+  .social-button:hover {
+    color: var(--persona, var(--kris-primary));
+    border-color: color-mix(in srgb, var(--persona, var(--kris-primary)) 45%, transparent);
+    background: color-mix(in srgb, var(--persona, var(--kris-primary)) 8%, transparent);
+    transform: translateY(-2px);
   }
-
-  .social-button:focus-visible {
-    @apply ring-2 ring-theme-primary ring-offset-2 ring-offset-black rounded-full;
+  .social-label {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 50%;
+    transform: translate(-50%, -4px);
+    font-family: var(--kris-mono);
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+    color: var(--kris-muted);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s, transform 0.2s;
   }
+  .social-button:hover .social-label,
+  .social-button:focus-visible .social-label { opacity: 1; transform: translate(-50%, 0); }
+  @media (hover: none) { .social-label { display: none; } }
 </style>

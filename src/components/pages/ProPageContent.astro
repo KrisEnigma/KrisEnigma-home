@@ -1,5 +1,7 @@
 ---
 import Layout from "../../layouts/Layout.astro";
+import SiteFooter from "../SiteFooter.astro";
+import SiteFavicon from "../SiteFavicon.astro";
 import { useTranslations } from "../../i18n/utils";
 
 interface Props {
@@ -11,133 +13,143 @@ const prefix = lang === 'en' ? '/en' : '';
 
 const layoutDesc = lang === 'en'
   ? "AI Support Specialist at ElevenLabs. Full-stack developer. Independent projects in production. Targeting AI Solutions Engineering roles."
-  : "AI Support Specialist en ElevenLabs. Full-stack developer. Proyectos en producción. Apuntando a AI Solutions Engineering.";
+  : "AI Support Specialist en ElevenLabs. Desarrollador full-stack. Proyectos propios en producción. Apuntando a AI Solutions Engineering.";
 
 const roleSinceLine = lang === 'en'
   ? `${t('pro.since')} · ~35 tickets/day · Full English environment`
-  : `${t('pro.since')} · ~35 tickets/día · Inglés`;
+  : `${t('pro.since')} · ~35 tickets/día · 100% en inglés`;
 
 const visitLabel = lang === 'en' ? 'Visit' : 'Visitar';
 
 const crosslinkText = lang === 'en'
-  ? "Curious about my creative side as KrisEnigma?"
-  : "¿Curioso por mi lado creativo como KrisEnigma?";
+  ? "The other side: music and games, as KrisEnigma."
+  : "El otro lado: música y videojuegos, como KrisEnigma.";
 const crosslinkArrow = lang === 'en'
-  ? "View creative profile →"
-  : "Ver perfil creativo →";
+  ? "View creative profile"
+  : "Ver perfil creativo";
 
-const projects = lang === 'en' ? [
+const heroSupport = lang === 'en'
+  ? `${t('pro.role')} at ${t('pro.company')}. ${t('pro.targeting')}.`
+  : `${t('pro.role')} en ${t('pro.company')}. ${t('pro.targeting')}.`;
+const presentLabel = lang === 'en' ? "Nov 2024 – present" : "Nov 2024 – hoy";
+const liveLabel = lang === 'en' ? "Live sites" : "Sitios en vivo";
+const labLabel = lang === 'en' ? "Lab & infrastructure" : "Lab e infraestructura";
+const selfHostedTag = lang === 'en' ? "Self-hosted" : "Autoalojado";
+const tercerOjoYears = String(new Date().getFullYear() - 2006);
+
+type Project = {
+  name: string;
+  url: string | null;
+  years: string | null;
+  desc: string;
+  tech: string[];
+};
+
+const liveProjects: Project[] = lang === 'en' ? [
   {
-    emoji: "👁️",
     name: "Tercer Ojo",
     url: "https://tercerojo.net",
-    years: "19",
-    desc: "Web puzzle game with 100+ unique levels. Active international community since 2006.",
+    years: tercerOjoYears,
+    desc: `Web puzzle game, 100+ levels and no two alike. The international community has been at it since 2006 (${tercerOjoYears} years).`,
     tech: ["JavaScript", "TypeScript", "Firebase", "PWA", "Service Workers"],
-    accent: "teal",
   },
   {
-    emoji: "🎮",
     name: "Crónica",
     url: "https://cronica.krisenigma.com/",
     years: "2",
-    desc: "Personal catalogue of 900+ completed games spanning 30+ years. Integrates IGDB, Steam API, and SteamGridDB.",
+    desc: "My catalogue of 900+ finished games, spread over 30+ years. Pulls data from IGDB, the Steam API and SteamGridDB.",
     tech: ["Next.js 14", "React 18", "TypeScript", "Supabase", "PostgreSQL", "Tailwind"],
-    accent: "purple",
   },
   {
-    emoji: "🤖",
-    name: "Local AI RAG Stack",
-    url: null,
+    name: "Psycho Crusher",
+    url: "https://psycho-crusher.com",
     years: null,
-    desc: "Fully local AI assistant with custom RAG pipeline indexed over structured documentation.",
-    tech: ["Ollama", "Qwen3 14B", "Open WebUI", "RAG"],
-    accent: "teal",
+    desc: "Site for my video game rock project, with albums, shows and press. I build and maintain it myself.",
+    tech: ["Web", "Music", "Live shows"],
   },
   {
-    emoji: "🌐",
     name: "krisenigma.com",
     url: "https://krisenigma.com",
     years: null,
-    desc: "Personal site with CI/CD, Cloudflare Pages Functions, spam protection, and production-grade security headers.",
+    desc: "The site you're on. CI/CD, Cloudflare Pages Functions, spam protection and production-grade security headers.",
     tech: ["Astro", "TypeScript", "Tailwind", "Cloudflare Pages", "Resend", "GitHub Actions"],
-    accent: "purple",
-  },
-  {
-    emoji: "🖥️",
-    name: "Home Server",
-    url: null,
-    years: null,
-    desc: "Home-built mini server running Homepage, Home Assistant, Cockpit, PiHole, Plex, and qBittorrent. Mix of Docker and bare metal depending on what makes sense per service.",
-    tech: ["Docker", "Home Assistant", "PiHole", "Linux", "Cockpit"],
-    accent: "teal",
-  },
-  {
-    emoji: "☁️",
-    name: "Oracle Cloud VPS",
-    url: null,
-    years: null,
-    desc: "Personal VPS on Oracle Cloud running Quake 3 servers, a RustDesk server for remote access, custom stream alert tools, and various other self-hosted services.",
-    tech: ["Oracle Cloud", "Linux", "Docker", "RustDesk"],
-    accent: "purple",
   },
 ] : [
   {
-    emoji: "👁️",
     name: "Tercer Ojo",
     url: "https://tercerojo.net",
-    years: "19",
-    desc: "Juego web de enigmas con 100+ niveles únicos. Comunidad internacional activa desde 2006.",
+    years: tercerOjoYears,
+    desc: `Juego web de enigmas con más de 100 niveles únicos y una comunidad internacional activa desde 2006 (${tercerOjoYears} años).`,
     tech: ["JavaScript", "TypeScript", "Firebase", "PWA", "Service Workers"],
-    accent: "teal",
   },
   {
-    emoji: "🎮",
     name: "Crónica",
     url: "https://cronica.krisenigma.com/",
     years: "2",
-    desc: "Catálogo personal de 900+ juegos completados. Integra IGDB, Steam API y SteamGridDB.",
+    desc: "Mi catálogo de más de 900 juegos terminados a lo largo de más de 30 años. Se integra con IGDB, Steam API y SteamGridDB.",
     tech: ["Next.js 14", "React 18", "TypeScript", "Supabase", "PostgreSQL", "Tailwind"],
-    accent: "purple",
   },
   {
-    emoji: "🤖",
-    name: "Local AI RAG Stack",
-    url: null,
+    name: "Psycho Crusher",
+    url: "https://psycho-crusher.com",
     years: null,
-    desc: "Asistente IA local con pipeline RAG propio indexado sobre documentación estructurada.",
-    tech: ["Ollama", "Qwen3 14B", "Open WebUI", "RAG"],
-    accent: "teal",
+    desc: "Sitio de mi proyecto de rock de videojuegos, con álbumes, shows y prensa. Lo desarrollo y lo mantengo yo.",
+    tech: ["Web", "Música", "Shows"],
   },
   {
-    emoji: "🌐",
     name: "krisenigma.com",
     url: "https://krisenigma.com",
     years: null,
-    desc: "Sitio personal con CI/CD, Cloudflare Pages Functions, anti-spam, seguridad HTTP headers.",
+    desc: "El sitio en el que estás. CI/CD, Cloudflare Pages Functions, anti-spam y headers de seguridad HTTP de nivel producción.",
     tech: ["Astro", "TypeScript", "Tailwind", "Cloudflare Pages", "Resend", "GitHub Actions"],
-    accent: "purple",
-  },
-  {
-    emoji: "🖥️",
-    name: "Home Server",
-    url: null,
-    years: null,
-    desc: "Homelab casero con Homepage, Home Assistant, Cockpit, PiHole, Plex y qBittorrent. Mix de Docker y bare metal según lo que tiene sentido para cada servicio.",
-    tech: ["Docker", "Home Assistant", "PiHole", "Linux", "Cockpit"],
-    accent: "teal",
-  },
-  {
-    emoji: "☁️",
-    name: "Oracle Cloud VPS",
-    url: null,
-    years: null,
-    desc: "VPS personal en Oracle Cloud con servidores de Quake 3, servidor RustDesk para acceso remoto, herramientas de alertas de stream personalizadas, y varios servicios adicionales.",
-    tech: ["Oracle Cloud", "Linux", "Docker", "RustDesk"],
-    accent: "purple",
   },
 ];
 
+const labProjects: Project[] = lang === 'en' ? [
+  {
+    name: "Local AI RAG Stack",
+    url: null,
+    years: null,
+    desc: "An AI assistant that runs entirely on my own hardware. Custom RAG pipeline, indexed over structured docs.",
+    tech: ["Ollama", "Qwen3 14B", "Open WebUI", "RAG"],
+  },
+  {
+    name: "Home Server",
+    url: null,
+    years: null,
+    desc: "Mini server I put together at home. Runs Homepage, Home Assistant, Cockpit, PiHole, Plex and qBittorrent; some in Docker, some on bare metal, whatever fits each service.",
+    tech: ["Docker", "Home Assistant", "PiHole", "Linux", "Cockpit"],
+  },
+  {
+    name: "Oracle Cloud VPS",
+    url: null,
+    years: null,
+    desc: "My VPS on Oracle Cloud. It hosts Quake 3 servers and a RustDesk server for remote access, plus my own stream alert tools and a pile of other self-hosted services.",
+    tech: ["Oracle Cloud", "Linux", "Docker", "RustDesk"],
+  },
+] : [
+  {
+    name: "Local AI RAG Stack",
+    url: null,
+    years: null,
+    desc: "Asistente de IA que corre 100% local, en mi propio hardware. Pipeline RAG propio, indexado sobre documentación estructurada.",
+    tech: ["Ollama", "Qwen3 14B", "Open WebUI", "RAG"],
+  },
+  {
+    name: "Home Server",
+    url: null,
+    years: null,
+    desc: "Mini servidor armado en casa. Corre Homepage, Home Assistant, Cockpit, PiHole, Plex y qBittorrent; algunos en Docker, otros en bare metal, según lo que le acomode a cada servicio.",
+    tech: ["Docker", "Home Assistant", "PiHole", "Linux", "Cockpit"],
+  },
+  {
+    name: "Oracle Cloud VPS",
+    url: null,
+    years: null,
+    desc: "Mi VPS en Oracle Cloud. Ahí viven servidores de Quake 3 y un servidor RustDesk para acceso remoto, más mis propias herramientas de alertas para stream y un montón de otros servicios.",
+    tech: ["Oracle Cloud", "Linux", "Docker", "RustDesk"],
+  },
+];
 const stack = lang === 'en' ? [
   { label: "Languages & Frameworks", items: "Node.js · React · Next.js 14 · Astro · TypeScript · JavaScript ES6+ · HTML5/CSS3 · C# · Cloudflare Workers/D1" },
   { label: "Web Development", items: "Custom sites · WordPress · Responsive design · Deploy and maintenance · 20+ years of independent projects in production" },
@@ -149,7 +161,7 @@ const stack = lang === 'en' ? [
   { label: "Visual Design", items: "Brand identity · Stream overlays · Video graphics · Photoshop · DaVinci Resolve" },
 ] : [
   { label: "Lenguajes & Frameworks", items: "Node.js · React · Next.js 14 · Astro · TypeScript · JavaScript ES6+ · HTML5/CSS3 · C# · Cloudflare Workers/D1" },
-  { label: "Desarrollo Web", items: "Sitios custom · WordPress · Diseño responsive · Deploy y mantenimiento · 20+ años de proyectos propios en producción" },
+  { label: "Desarrollo Web", items: "Sitios a medida · WordPress · Diseño responsive · Deploy y mantenimiento · 20+ años de proyectos propios en producción" },
   { label: "AI & LLMs", items: "Ollama · RAG pipeline · Open WebUI · ElevenLabs API · Claude · ChatGPT · Gemini" },
   { label: "Bases de datos", items: "Supabase (PostgreSQL) · Firebase · Cloudflare D1 · MySQL" },
   { label: "Infraestructura", items: "Linux · Docker · Oracle Cloud VPS · Cloudflare Pages Functions · GitHub Actions · Vercel · Wrangler CLI" },
@@ -163,314 +175,364 @@ const experience = lang === 'en' ? [
     company: "GrupoZ",
     role: "Broadcast Software Developer & Video QA",
     period: "Oct 2022 – Dec 2023",
-    desc: "QA of HD/SD broadcast streams for VTR (Chile). Independently designed and built an internal C# tool to automate bulk video format transformation using FFmpeg, FFprobe, and MediaInfo, replacing a cumbersome manual workflow.",
+    desc: "QA on HD/SD broadcast streams for VTR (Chile). On my own initiative, I designed and built an internal C# tool (FFmpeg, FFprobe, MediaInfo) that converts video formats in bulk. It replaced a slow manual workflow.",
   },
   {
     company: "NexoPlay / Control.VG",
     role: "Scriptwriter, Presenter & Editor",
     period: "Jun 2018 – Oct 2022",
-    desc: "Scriptwriter, on-screen presenter, video editor, and creative director for cable TV gaming channels and fan-driven media. Guest on IGN Latam. On-site press coverage at E3, Los Angeles, including live interviews with Reggie Fils-Aimé and Ed Boon.",
+    desc: "Wrote scripts, presented on camera, edited video and handled creative direction for cable TV gaming channels and fan-driven media. Guest on IGN Latam. Covered E3 in Los Angeles on site, including live interviews with Reggie Fils-Aimé and Ed Boon.",
   },
   {
     company: "Freelance",
     role: "Streaming & Broadcast Technician",
     period: "2016 – 2024",
-    desc: "Stream manager, director assistant, and broadcast producer for live events (concurrent, on-call). OBS Studio, vMix, Streamlabs, StreamElements; multi-camera setups and live encoding pipelines.",
+    desc: "Live events, on call and alongside other jobs: stream manager, director's assistant, broadcast producer. OBS Studio, vMix, Streamlabs, StreamElements; multi-camera setups and live encoding pipelines.",
   },
   {
     company: "Steam A Luca",
     role: "Manager & Customer Support Executive",
     period: "Nov 2012 – Jul 2016",
-    desc: "Operated own digital goods storefront (Steam, PlayStation, Xbox). Full business management: payment processing, fraud prevention, and customer support.",
+    desc: "Ran my own digital goods store (Steam, PlayStation, Xbox). I handled the whole business, payments and fraud prevention included, plus customer support.",
   },
   {
     company: "Groupon",
     role: "Customer Experience Manager",
     period: "Jun 2011 – Oct 2012",
-    desc: "Handled customer interactions via email, phone, and social media for the global e-commerce marketplace.",
+    desc: "Customer support for the global e-commerce marketplace, over email and phone (and social media).",
   },
 ] : [
   {
     company: "GrupoZ",
     role: "Broadcast Software Developer & Video QA",
     period: "Oct 2022 – Dic 2023",
-    desc: "QA de streams HD/SD para VTR (Chile). Diseñé y construí una herramienta interna en C# (por iniciativa propia) para automatizar transformación masiva de video con FFmpeg, FFprobe y MediaInfo, reemplazando un flujo manual.",
+    desc: "QA de streams HD/SD para VTR (Chile). Por iniciativa propia diseñé y construí una herramienta interna en C# (FFmpeg, FFprobe, MediaInfo) que convierte formatos de video en masa. Reemplazó un flujo manual.",
   },
   {
     company: "NexoPlay / Control.VG",
     role: "Guionista, Presentador & Editor",
     period: "Jun 2018 – Oct 2022",
-    desc: "Guionista, presentador en cámara, editor y dirección creativa para canales de cable y medios de gaming. Invitado en IGN Latam. Cobertura de prensa en E3, Los Ángeles, con entrevistas a Reggie Fils-Aimé y Ed Boon.",
+    desc: "Escribí guiones, presenté en cámara, edité y llevé la dirección creativa en canales de cable y medios de videojuegos. Invitado en IGN Latam. Cubrí la E3 en Los Ángeles como prensa, con entrevistas a Reggie Fils-Aimé y Ed Boon.",
   },
   {
     company: "Freelance",
     role: "Técnico de Streaming & Broadcast",
     period: "2016 – 2024",
-    desc: "Stream manager, director asistente y productor de broadcast para eventos en vivo (concurrent). OBS Studio, vMix, Streamlabs, StreamElements; pipelines de encoding multi-cámara.",
+    desc: "Eventos en vivo, a pedido y en paralelo a otros trabajos: stream manager, director asistente, productor de broadcast. OBS Studio, vMix, Streamlabs, StreamElements; pipelines de encoding multicámara.",
   },
   {
     company: "Steam A Luca",
     role: "Manager & Customer Support Executive",
     period: "Nov 2012 – Jul 2016",
-    desc: "Tienda propia de contenido digital (Steam, PlayStation, Xbox). Gestión de negocio completa: pagos, prevención de fraude y soporte al cliente.",
+    desc: "Mi propia tienda de contenido digital (Steam, PlayStation, Xbox). Me encargaba de todo el negocio: pagos, prevención de fraude y atención al cliente.",
   },
   {
     company: "Groupon",
     role: "Customer Experience Manager",
     period: "Jun 2011 – Oct 2012",
-    desc: "Atención al cliente vía email, teléfono y redes sociales para el marketplace global.",
+    desc: "Atención al cliente del marketplace global por email, teléfono y redes sociales.",
   },
 ];
 ---
 
-<Layout title="Kris Escobar | AI Solutions & Full-Stack Developer" description={layoutDesc}>
-  <div class="pro-page">
-    <div class="page-glow-pro"></div>
-    <!-- Back nav -->
-    <div class="back-nav">
-      <a href={`${prefix}/`} class="back-link">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
-        {t('nav.back')}
-      </a>
-      <a href={`${prefix}/contact`} class="back-link nav-contact-pill">{t('nav.contact')}</a>
+<Layout title="Kris Escobar | AI Solutions & Full-Stack Developer" description={layoutDesc} persona="pro">
+  <!-- Hero -->
+  <header class="p-hero pro-hero">
+    <div class="p-hero-media" style="--focal: 52% 30%; --focal-m: 52% 25%;">
+      <img src="/kriscode.webp" alt="" loading="eager" fetchpriority="high" width="1536" height="1024" />
     </div>
+    <div class="p-hero-inner">
+      <div class="p-hero-content">
+        <p class="eyebrow rise" style="--d: .1s">{t('landing.pro.tag')}</p>
+        <h1 class="display pro-name logo-rise">Kris Escobar</h1>
+        <p class="p-hero-support rise" style="--d: .5s">{heroSupport}</p>
 
-    <div class="pro-inner">
-      <!-- Hero -->
-      <header class="pro-hero">
-        <div class="pro-hero-identity">
-          <div class="pro-avatar-wrap profile-gradient-border">
-            <div class="relative w-full h-full rounded-full overflow-hidden z-10">
-              <img src="/profile.webp" alt="Kris Escobar" class="w-full h-full rounded-full object-cover" loading="eager" />
-            </div>
-          </div>
-          <div>
-            <div class="pro-hero-badge">{t('landing.pro.tag')}</div>
-            <h1 class="pro-hero-name font-uni-neue italic">Kris Escobar</h1>
-          </div>
-        </div>
-        <p class="pro-hero-bio">{t('pro.bio')}</p>
-
-        <!-- Current role card -->
-        <div class="role-card">
-          <div class="role-left">
-            <div class="role-current-label">{t('pro.current')}</div>
-            <div class="role-company">{t('pro.company')}</div>
-            <div class="role-title">{t('pro.role')}</div>
-            <div class="role-since">{roleSinceLine}</div>
-          </div>
-          <div class="role-badge">{t('pro.targeting')}</div>
-        </div>
-
-        <!-- CTA links -->
-        <div class="hero-links">
-          <a href="https://github.com/KrisEnigma" target="_blank" rel="noopener noreferrer" class="hero-btn hero-btn-outline" data-track="cta_click" data-label="pro_github">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
-            {t('pro.github.label')}
-          </a>
-          <a href="https://linkedin.com/in/krisescobar" target="_blank" rel="noopener noreferrer" class="hero-btn hero-btn-outline" data-track="cta_click" data-label="pro_linkedin">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
-            {t('pro.linkedin.label')}
-          </a>
-          <a href="/cv.pdf" download class="hero-btn hero-btn-primary" data-track="cta_click" data-label="pro_cv_download">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <div class="p-hero-actions rise" style="--d: .65s">
+          <a href="/cv.pdf" download class="btn btn--solid" data-track="cta_click" data-label="pro_cv_download">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
             {t('pro.cv.label')}
           </a>
-          <a href={`${prefix}/contact`} class="hero-btn hero-btn-ghost" data-track="cta_click" data-label="pro_contact_cta">{t('pro.contact.label')}</a>
+          <a href="https://github.com/KrisEnigma" target="_blank" rel="noopener noreferrer" class="btn btn--glass" data-track="cta_click" data-label="pro_github">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+            {t('pro.github.label')}
+          </a>
+          <a href="https://linkedin.com/in/krisescobar" target="_blank" rel="noopener noreferrer" class="btn btn--glass" data-track="cta_click" data-label="pro_linkedin">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            {t('pro.linkedin.label')}
+          </a>
+          <a href={`${prefix}/contact`} class="btn btn--text" data-track="cta_click" data-label="pro_contact_cta">{t('pro.contact.label')} →</a>
         </div>
-      </header>
+      </div>
+    </div>
+  </header>
 
-      <!-- Experience -->
-      <section class="page-section">
-        <h2 class="page-section-label">{t('pro.sections.experience')}</h2>
-        <div class="exp-list">
-          {experience.map(e => (
-            <div class="exp-item">
-              <div class="exp-header">
-                <div class="exp-company">{e.company}</div>
-                <div class="exp-period">{e.period}</div>
-              </div>
-              <div class="exp-role">{e.role}</div>
-              <p class="exp-desc">{e.desc}</p>
+  <main class="pro-main">
+    <!-- Current role -->
+    <section class="sec page-section">
+      <div class="sec-head">
+        <span class="sec-index">01</span>
+        <h2 class="sec-title">{t('pro.current')}</h2>
+      </div>
+      <div class="now">
+        <div class="now-head">
+          <span class="now-company">{t('pro.company')}</span>
+          <span class="now-role">{t('pro.role')}</span>
+          <span class="now-since">{roleSinceLine}</span>
+        </div>
+        <div class="prose-kris now-bio">
+          <p>{t('pro.bio')}</p>
+        </div>
+        <p class="now-target"><span aria-hidden="true">→</span> {t('pro.targeting')}</p>
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section class="sec page-section">
+      <div class="sec-head">
+        <span class="sec-index">02</span>
+        <h2 class="sec-title">{t('pro.sections.experience')}</h2>
+      </div>
+      <ol class="timeline">
+        <li class="tl-item tl-item--now">
+          <span class="tl-period">{presentLabel}</span>
+          <div class="tl-body">
+            <h3 class="tl-company">{t('pro.company')}</h3>
+            <p class="tl-role">{t('pro.role')}</p>
+          </div>
+        </li>
+        {experience.map((e) => (
+          <li class="tl-item">
+            <span class="tl-period">{e.period}</span>
+            <div class="tl-body">
+              <h3 class="tl-company">{e.company}</h3>
+              <p class="tl-role">{e.role}</p>
+              <p class="tl-desc">{e.desc}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <!-- Projects -->
+    <section class="sec page-section">
+      <div class="sec-head">
+        <span class="sec-index">03</span>
+        <h2 class="sec-title">{t('pro.sections.projects')}</h2>
+      </div>
+
+      <div class="proj-groups">
+        <p class="rows-label">{liveLabel}</p>
+        <div class="rows">
+          {liveProjects.map((p, i) => (
+            <a href={p.url!} target="_blank" rel="noopener noreferrer" class="row" aria-label={`${visitLabel} ${p.name}`} data-track="cta_click" data-label={`pro_project_${p.name.toLowerCase().replace(/\s+/g, '_')}`}>
+              <span class="row-index">{String(i + 1).padStart(2, '0')}</span>
+              <span class="row-title">
+                <SiteFavicon url={p.url!} label={p.name} />
+                {p.name}
+                {p.years && <span class="proj-years">{p.years} {t('pro.years.active')}</span>}
+              </span>
+              <span class="row-sub">
+                {p.desc}
+                <span class="proj-tech">{p.tech.join(' / ')}</span>
+              </span>
+              <span class="row-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            </a>
+          ))}
+        </div>
+
+        <p class="rows-label rows-label--lab">{labLabel}</p>
+        <div class="rows">
+          {labProjects.map((p, i) => (
+            <div class="row row--static">
+              <span class="row-index">{String(i + 1).padStart(2, '0')}</span>
+              <span class="row-title">{p.name}</span>
+              <span class="row-sub">
+                {p.desc}
+                <span class="proj-tech">{p.tech.join(' / ')}</span>
+              </span>
+              <span class="row-status">{selfHostedTag}</span>
             </div>
           ))}
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- Projects -->
-      <section class="page-section">
-        <h2 class="page-section-label">{t('pro.sections.projects')}</h2>
-        <div class="projects-grid">
-          {projects.map(p => (
-            <div class={`project-card project-card-${p.accent}`}>
-              <div class="project-top">
-                <div class="project-emoji">{p.emoji}</div>
-                <div class="project-meta">
-                  <div class="project-name">{p.name}</div>
-                  {p.years && <div class="project-years">{p.years} {t('pro.years.active')}</div>}
-                </div>
-                {p.url && (
-                  <a href={p.url} target="_blank" rel="noopener noreferrer" class="project-link" aria-label={`${visitLabel} ${p.name}`}>
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-                  </a>
-                )}
-              </div>
-              <p class="project-desc">{p.desc}</p>
-              <div class="project-tech">
-                {p.tech.map(item => <span class="tech-badge">{item}</span>)}
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
+    <!-- Stack -->
+    <section class="sec page-section">
+      <div class="sec-head">
+        <span class="sec-index">04</span>
+        <h2 class="sec-title">{t('pro.sections.stack')}</h2>
+      </div>
+      <dl class="stack">
+        {stack.map((s) => (
+          <div class="stack-group">
+            <dt>{s.label}</dt>
+            <dd>{s.items.split(' · ').map((item) => <span class="chip">{item}</span>)}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
 
-      <!-- Stack -->
-      <section class="page-section">
-        <h2 class="page-section-label">{t('pro.sections.stack')}</h2>
-        <div class="stack-groups">
-          {stack.map(s => (
-            <div class="stack-group">
-              <div class="stack-group-label">{s.label}</div>
-              <div class="stack-pills">
-                {s.items.split(' · ').map(item => <span class="stack-pill">{item}</span>)}
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <a href={`${prefix}/creator`} class="page-crosslink">
-        <span>{crosslinkText}</span>
-        <span class="crosslink-arrow">{crosslinkArrow}</span>
+    <!-- Crossover -->
+    <div class="crossover-wrap page-section">
+      <a href={`${prefix}/creator`} class="crossover crossover--to-creator" style="--focal: 55% 25%;" data-track="cta_click" data-label="pro_to_creator">
+        <img src="/kriswave.webp" alt="" loading="lazy" />
+        <span class="crossover-kicker">KrisEnigma · {t('nav.creator')}</span>
+        <span class="crossover-title">{crosslinkText}</span>
+        <span class="crossover-cta">
+          {crosslinkArrow}
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </span>
       </a>
     </div>
+  </main>
 
-    <!-- Footer -->
-    <footer class="pro-footer">
-      <div class="pro-footer-inner">
-        <div class="pro-footer-brand">
-          <div class="pro-footer-name">Kris Escobar</div>
-          <p class="pro-footer-tagline">{t('pro.tagline')}</p>
-        </div>
-        <div class="footer-links-row">
-          <a href={`${prefix}/`} class="footer-link">{t('nav.home')}</a>
-          <a href={`${prefix}/creator`} class="footer-link">{t('nav.creator')}</a>
-          <a href={`${prefix}/contact`} class="footer-link">{t('nav.contact')}</a>
-          <a href="https://github.com/KrisEnigma" target="_blank" rel="noopener noreferrer" class="footer-link">GitHub</a>
-          <a href="https://linkedin.com/in/krisescobar" target="_blank" rel="noopener noreferrer" class="footer-link">LinkedIn</a>
-        </div>
-        <p class="footer-copy">© <span id="currentYear"></span> KrisEnigma. {t('footer.rights')}</p>
-        <p class="footer-powered">{t('footer.powered')}</p>
-      </div>
-    </footer>
-  </div>
+  <SiteFooter
+    tagline={t('pro.tagline')}
+    extraLinks={[
+      { href: "https://github.com/KrisEnigma", label: "GitHub" },
+      { href: "https://linkedin.com/in/krisescobar", label: "LinkedIn" },
+    ]}
+  />
 </Layout>
 
-<script is:inline>document.getElementById('currentYear').textContent = new Date().getFullYear();</script>
-
 <style>
-  .pro-page { min-height: 100vh; display: flex; flex-direction: column; --page-accent: #9b7fee; }
-
-  .back-nav { position: fixed; top: 16px; left: 16px; z-index: 40; display: flex; align-items: center; gap: 8px; }
-  .back-link { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.3); text-decoration: none; display: flex; align-items: center; gap: 5px; padding: 4px 10px; border: 1px solid rgba(255,255,255,0.08); border-radius: 6px; backdrop-filter: blur(4px); background: rgba(0,0,0,0.2); transition: color 0.2s, border-color 0.2s; }
-  .back-link:hover { color: #9b7fee; border-color: rgba(122,83,221,0.25); }
-  .nav-contact-pill:hover { color: #00e1af; border-color: rgba(0,225,175,0.25); }
-
-  .pro-inner { max-width: 720px; margin: 0 auto; padding: 80px 24px 48px; width: 100%; flex: 1; }
-
-  /* Hero */
-  .pro-hero { margin-bottom: 56px; }
-  .pro-hero-identity { display: flex; align-items: center; gap: 20px; margin-bottom: 24px; flex-wrap: wrap; }
-  .pro-avatar-wrap { width: 64px; height: 64px; border-radius: 50%; flex-shrink: 0; position: relative; }
-  .pro-avatar-wrap::before { inset: -3px; padding: 3px; }
-  .pro-hero-badge { display: inline-flex; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; padding: 4px 14px; border-radius: 20px; background: rgba(122,83,221,0.08); color: #9b7fee; border: 1px solid rgba(122,83,221,0.2); margin-bottom: 8px; font-weight: 700; font-family: 'Uni Neue', sans-serif; font-style: italic; }
-  .pro-hero-name { font-size: clamp(24px, 4.5vw, 42px); font-weight: 700; color: #ffffff; margin: 0; line-height: 1.15; }
-  .accent-purple { color: #9b7fee; }
-  .pro-hero-bio { font-size: 14px; color: rgba(255,255,255,0.5); line-height: 1.8; max-width: 640px; margin-bottom: 28px; }
-
-  /* Role card */
-  .role-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-left: 2px solid rgba(0,225,175,0.35); border-radius: 12px; padding: 20px 24px; display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 28px; }
-  .role-current-label { font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(0,225,175,0.5); margin-bottom: 6px; }
-  .role-company { font-size: 13px; font-weight: 700; color: #00e1af; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 4px; }
-  .role-title { font-size: 16px; font-weight: 600; color: #ffffff; margin-bottom: 4px; }
-  .role-since { font-size: 12px; color: rgba(255,255,255,0.35); }
-  .role-badge { font-size: 11px; color: #9b7fee; background: rgba(122,83,221,0.08); border: 1px solid rgba(122,83,221,0.2); padding: 4px 12px; border-radius: 20px; white-space: nowrap; align-self: center; }
-
-  /* CTA links */
-  .hero-links { display: flex; flex-wrap: wrap; gap: 10px; }
-  .hero-btn { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 700; padding: 9px 18px; border-radius: 8px; text-decoration: none; transition: opacity 0.2s, transform 0.2s; letter-spacing: 0.03em; }
-  .hero-btn:hover { opacity: 0.85; transform: translateY(-1px); }
-  .hero-btn-outline { color: rgba(255,255,255,0.6); border: 1px solid rgba(255,255,255,0.12); background: transparent; }
-  .hero-btn-outline:hover { color: #ffffff; border-color: rgba(255,255,255,0.25); }
-  .hero-btn-primary { color: #00e1af; border: 1px solid rgba(0,225,175,0.3); background: rgba(0,225,175,0.08); }
-  .hero-btn-primary:hover { box-shadow: 0 0 20px rgba(0,225,175,0.16), 0 0 6px rgba(0,225,175,0.08); }
-  .hero-btn-ghost { color: rgba(255,255,255,0.4); border: 1px solid rgba(255,255,255,0.08); background: transparent; }
-
-  /* Projects */
-  .projects-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-  @media (max-width: 600px) { .projects-grid { grid-template-columns: 1fr; } }
-  .project-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07); border-radius: 12px; padding: 20px; transition: border-color 0.2s, background 0.2s, transform 0.2s; }
-  .project-card:hover { background: rgba(255,255,255,0.05); transform: translateY(-2px); }
-  .project-card-teal { border-color: rgba(0,225,175,0.1); }
-  .project-card-teal:hover { border-color: rgba(0,225,175,0.2); }
-  .project-card-purple { border-color: rgba(122,83,221,0.1); }
-  .project-card-purple:hover { border-color: rgba(122,83,221,0.2); }
-  .project-top { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 10px; }
-  .project-emoji { font-size: 22px; line-height: 1; flex-shrink: 0; }
-  .project-meta { flex: 1; }
-  .project-name { font-size: 15px; font-weight: 700; color: #ffffff; margin-bottom: 2px; font-family: 'Uni Neue', sans-serif; font-style: italic; }
-  .project-years { font-size: 11px; color: rgba(255,255,255,0.3); }
-  .project-link { color: rgba(255,255,255,0.25); transition: color 0.2s; flex-shrink: 0; margin-top: 2px; }
-  .project-link:hover { color: #00e1af; }
-  .project-desc { font-size: 13px; color: rgba(255,255,255,0.45); line-height: 1.6; margin-bottom: 14px; }
-  .project-tech { display: flex; flex-wrap: wrap; gap: 5px; }
-  .tech-badge { font-size: 10px; padding: 2px 8px; border-radius: 20px; background: rgba(255,255,255,0.04); color: rgba(255,255,255,0.35); border: 1px solid rgba(255,255,255,0.06); }
-
-  /* Stack (pill groups) */
-  .stack-groups { display: flex; flex-direction: column; gap: 20px; }
-  .stack-group-label { font-size: 11px; font-weight: 700; color: #9b7fee; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 10px; }
-  .stack-pills { display: flex; flex-wrap: wrap; gap: 6px; }
-  .stack-pill { font-size: 12px; padding: 4px 10px; border-radius: 20px; background: rgba(255,255,255,0.04); color: rgba(255,255,255,0.55); border: 1px solid rgba(255,255,255,0.07); transition: border-color 0.2s, color 0.2s; }
-  .stack-pill:hover { border-color: rgba(122,83,221,0.25); color: rgba(255,255,255,0.8); }
-
-  /* Experience */
-  .exp-list { display: flex; flex-direction: column; gap: 0; border-left: 1px solid rgba(255,255,255,0.07); padding-left: 20px; margin-left: 4px; }
-  .exp-item { position: relative; padding-bottom: 24px; }
-  .exp-item:last-child { padding-bottom: 0; }
-  .exp-item::before { content: ''; position: absolute; width: 8px; height: 8px; border-radius: 50%; background: rgba(155,127,238,0.5); left: -24px; top: 5px; border: 1px solid rgba(155,127,238,0.7); box-shadow: 0 0 6px rgba(122,83,221,0.35); }
-  .exp-header { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 3px; }
-  .exp-company { font-size: 14px; font-weight: 700; color: rgba(255,255,255,0.85); }
-  .exp-period { font-size: 11px; color: rgba(255,255,255,0.28); white-space: nowrap; }
-  .exp-role { font-size: 12px; color: #9b7fee; letter-spacing: 0.04em; margin-bottom: 6px; }
-  .exp-desc { font-size: 13px; color: rgba(255,255,255,0.4); line-height: 1.6; margin: 0; }
-
-  /* Footer */
-  .pro-footer { margin-top: auto; border-top: 1px solid rgba(255,255,255,0.07); background: rgba(5,5,8,0.5); backdrop-filter: blur(4px); }
-  .pro-footer-inner { max-width: 720px; margin: 0 auto; padding: 28px 24px; text-align: center; }
-  .pro-footer-brand { margin-bottom: 14px; }
-  .pro-footer-name { font-size: 18px; font-weight: 700; color: #ffffff; font-family: 'Uni Neue', sans-serif; font-style: italic; }
-  .pro-footer-tagline { font-size: 13px; color: rgba(255,255,255,0.3); margin-top: 4px; font-family: 'Uni Neue', sans-serif; font-style: italic; }
-  .footer-links-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin-bottom: 16px; }
-  .footer-link { color: rgba(255,255,255,0.3); text-decoration: none; transition: color 0.2s; font-size: 13px; }
-  .footer-link:hover { color: #9b7fee; }
-  .footer-copy { font-size: 12px; color: rgba(255,255,255,0.2); margin-bottom: 4px; }
-  .footer-powered { font-size: 11px; color: rgba(255,255,255,0.12); }
-
-  @media (max-width: 640px) {
-    .back-nav { top: 12px; left: 12px; gap: 6px; }
-    .back-link { font-size: 11px; padding: 8px 12px; min-height: 36px; }
-    .pro-inner { padding: 72px 20px 40px; }
-    .pro-hero { margin-bottom: 44px; }
-    .pro-hero-identity { gap: 16px; margin-bottom: 18px; }
-    .pro-avatar-wrap { width: 56px; height: 56px; }
-    .role-card { padding: 18px 18px; }
-    .hero-links { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
-    .hero-btn { justify-content: center; }
-    .pro-footer-inner { padding: 24px 20px 28px; }
-    .footer-links-row { gap: 12px; }
+  .pro-name {
+    margin-top: 20px;
+    font-size: clamp(3.2rem, 8.5vw, 7.4rem);
+    color: var(--kris-text);
   }
 
-  @media (max-width: 460px) {
-    .hero-links { grid-template-columns: 1fr; }
+  /* Now */
+  .now-head { display: grid; gap: 6px; margin-bottom: 28px; }
+  .now-company {
+    font-family: var(--kris-font-title);
+    font-style: italic;
+    font-size: clamp(2.4rem, 5vw, 4rem);
+    line-height: 1;
+    background: linear-gradient(-45deg, var(--kris-accent), var(--pro-ink));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    padding-right: 4px;
+  }
+  .now-role { font-size: 18px; font-weight: 600; }
+  .now-since {
+    font-family: var(--kris-mono);
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    color: rgba(255, 255, 255, 0.5);
+  }
+  .now-bio p:first-child { font-size: 17px; line-height: 1.8; color: rgba(255, 255, 255, 0.78); }
+  .now-target {
+    display: inline-flex;
+    gap: 10px;
+    margin: 8px 0 0;
+    padding: 12px 16px;
+    border-radius: var(--kris-radius);
+    border: 1px solid color-mix(in srgb, var(--kris-accent) 40%, transparent);
+    background: color-mix(in srgb, var(--kris-accent) 10%, transparent);
+    color: var(--pro-ink);
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  /* Timeline */
+  .timeline {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    position: relative;
+  }
+  .timeline::before {
+    content: "";
+    position: absolute;
+    top: 10px;
+    bottom: 10px;
+    left: 170px;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--kris-accent), rgba(255, 255, 255, 0.08) 30%, rgba(255, 255, 255, 0.04));
+  }
+  .tl-item {
+    position: relative;
+    display: grid;
+    grid-template-columns: 150px minmax(0, 1fr);
+    gap: 8px 41px;
+    padding: 0 0 36px;
+  }
+  .tl-item:last-child { padding-bottom: 0; }
+  .tl-item::before {
+    content: "";
+    position: absolute;
+    left: 166px;
+    top: 7px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--kris-bg-color);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+  }
+  .tl-item--now::before {
+    background: var(--kris-accent);
+    border-color: var(--kris-accent);
+    box-shadow: 0 0 0 5px color-mix(in srgb, var(--kris-accent) 22%, transparent);
+  }
+  .tl-period {
+    font-family: var(--kris-mono);
+    font-size: 12px;
+    letter-spacing: 0.02em;
+    color: rgba(255, 255, 255, 0.5);
+    padding-top: 3px;
+    text-align: right;
+  }
+  .tl-item--now .tl-period { color: var(--pro-ink); }
+  .tl-company {
+    margin: 0;
+    font-family: var(--kris-font-title);
+    font-style: italic;
+    font-weight: 400;
+    font-size: 1.45rem;
+    line-height: 1.2;
+  }
+  .tl-role { margin: 2px 0 0; font-size: 14px; font-weight: 600; color: var(--pro-ink); }
+  .tl-desc { margin: 10px 0 0; font-size: 15px; line-height: 1.7; color: var(--kris-muted); max-width: 40em; }
+
+  /* Projects */
+  .proj-groups { min-width: 0; }
+  .proj-years {
+    font-family: var(--kris-mono);
+    font-style: normal;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    color: var(--pro-ink);
+  }
+  .proj-tech {
+    display: block;
+    margin-top: 10px;
+    font-family: var(--kris-mono);
+    font-size: 12px;
+    letter-spacing: 0.02em;
+    color: rgba(255, 255, 255, 0.5);
+  }
+
+  /* Stack */
+  .stack { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 32px 40px; }
+  .stack-group dt {
+    font-family: var(--kris-mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--pro-ink);
+    margin-bottom: 12px;
+  }
+  .stack-group dd { margin: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+
+  @media (max-width: 640px) {
+    .stack { grid-template-columns: 1fr; }
+    .timeline::before { left: 4px; }
+    .tl-item { grid-template-columns: 1fr; gap: 4px; padding-left: 28px; }
+    .tl-item::before { left: 0; }
+    .tl-period { text-align: left; }
+    .p-hero-actions .btn--glass, .p-hero-actions .btn--solid { flex: 1 1 auto; }
   }
 </style>

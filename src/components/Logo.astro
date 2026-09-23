@@ -4,19 +4,21 @@
  * and the "Enigma" gradient.
  *
  * Props:
- *   size   — Tailwind font-size utility applied to the wrapper
+ *   size   — font-size utility/class applied to the wrapper
  *            e.g. "text-xl" (footer), "text-5xl lg:text-6xl" (hero)
  *            Defaults to "text-xl".
  *   as     — HTML element to render ("span" | "h1" | "div" etc.)
  *            Defaults to "span".
+ *   class  — extra classes (layout/motion hooks)
  */
 interface Props {
   size?: string;
   as?: string;
+  class?: string;
 }
-const { size = "text-xl", as: Tag = "span" } = Astro.props;
+const { size = "text-xl", as: Tag = "span", class: extra = "" } = Astro.props;
 ---
 
-<Tag class={`font-aerovias font-normal not-italic mr-2 tracking-normal leading-none ${size}`.trim()}>
+<Tag class={`ke-logo font-aerovias font-normal not-italic tracking-normal leading-none whitespace-nowrap ${size} ${extra}`.trim()}>
   <span class="logo-kris">Kris</span><span class="logo-enigma">Enigma</span>
 </Tag>

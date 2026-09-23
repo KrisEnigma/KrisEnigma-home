@@ -2,7 +2,7 @@
 import "../styles/global.css";
 import SEOHead from "../components/SEOHead.astro";
 import Analytics from "../components/Analytics.astro";
-import LangToggle from "../components/LangToggle.astro";
+import SiteHeader from "../components/SiteHeader.astro";
 import { getLangFromUrl } from "../i18n/utils";
 
 export interface Props {
@@ -12,7 +12,10 @@ export interface Props {
   image?: string;
   type?: "website" | "article" | "profile";
   jsonLd?: any;
-  noBackground?: boolean;
+  /** Drives signal color + atmosphere composition. */
+  persona?: "creator" | "pro" | "neutral";
+  /** "landing" hides the small header logo (the hero carries the brand). */
+  chrome?: "full" | "landing";
 }
 
 const lang = getLangFromUrl(Astro.url);
@@ -26,7 +29,8 @@ const {
   image,
   type = "website",
   jsonLd,
-  noBackground = true,
+  persona = "neutral",
+  chrome = "full",
 } = Astro.props;
 ---
 
@@ -37,30 +41,29 @@ const {
     <meta name="description" content={description} />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/x-icon" href="https://files.krisenigma.com/brand/favicon.ico" />
-    <meta name="theme-color" content="#00e1af" />
+    <meta name="theme-color" content="#07090d" />
     <meta name="color-scheme" content="dark" />
     <link rel="stylesheet" href="https://files.krisenigma.com/brand/kris-tokens.css?v=4" />
-    <link rel="stylesheet" href="https://files.krisenigma.com/brand/kris-chrome.css?v=6" />
-    <!-- Aerovias: landing logo only (not in shared tokens) -->
+    <!-- Aerovias: logo only (not in shared tokens) -->
     <link rel="preload" href="https://fonts.cdnfonts.com/css/aerovias-brasil-nf" as="style" />
     <link href="https://fonts.cdnfonts.com/css/aerovias-brasil-nf" rel="stylesheet" />
     <SEOHead title={title} description={description} canonical={canonical} image={image} type={type} jsonLd={jsonLd} />
     <Analytics gtagId={import.meta.env.PUBLIC_GTAG_ID} />
   </head>
-  <body class="h-full antialiased overflow-x-hidden" style="font-family: var(--kris-font); letter-spacing: var(--kris-letter-spacing);">
-    {noBackground
-      ? <div class="fixed inset-0 z-0" style="background: #050508;"></div>
-      : <div class="fixed inset-0 z-0 bg-theme-bg bg-cover bg-center bg-no-repeat bg-fixed brightness-75 blur-sm"></div>
-    }
-    {noBackground && <div class="fixed inset-0 page-grain"></div>}
-    {noBackground && <div class="fixed inset-0 page-grid"></div>}
-
-    <!-- Lang toggle fixed top-right -->
-    <div class="fixed top-4 right-4 z-50">
-      <LangToggle />
+  <body class:list={["antialiased", chrome !== "landing" && "overflow-x-hidden"]} data-persona={persona} data-chrome={chrome}>
+    <div class="atmo" aria-hidden="true">
+      <div class="atmo-aurora">
+        <span class="atmo-light atmo-light--a"></span>
+        <span class="atmo-light atmo-light--b"></span>
+        <span class="atmo-light atmo-light--c"></span>
+      </div>
+      <div class="atmo-grain"></div>
+      <div class="atmo-vignette"></div>
     </div>
 
-    <div class="relative z-20 min-h-screen">
+    <SiteHeader variant={chrome} />
+
+    <div class="site-shell">
       <slot />
     </div>
 
@@ -70,7 +73,6 @@ const {
         var stored = localStorage.getItem('ke-lang');
         var currentPath = window.location.pathname;
         var isEn = currentPath.startsWith('/en');
-        var isRoot = currentPath === '/' || currentPath === '/en' || currentPath === '/en/';
 
         if (!stored) {
           var browserLang = (navigator.language || '').toLowerCase();
@@ -94,20 +96,15 @@ const {
         if (!('IntersectionObserver' in window)) return;
         var sections = document.querySelectorAll('.page-section');
         if (!sections.length) return;
-        sections.forEach(function (el) {
-          el.style.opacity = '0';
-          el.style.transform = 'translateY(18px)';
-          el.style.transition = 'opacity 0.65s cubic-bezier(0.22,1,0.36,1), transform 0.65s cubic-bezier(0.22,1,0.36,1)';
-        });
+        document.documentElement.classList.add('reveal-ready');
         var io = new IntersectionObserver(function (entries) {
           entries.forEach(function (e) {
             if (e.isIntersecting) {
-              e.target.style.opacity = '1';
-              e.target.style.transform = 'translateY(0)';
+              e.target.classList.add('is-in');
               io.unobserve(e.target);
             }
           });
-        }, { threshold: 0.06, rootMargin: '0px 0px -20px 0px' });
+        }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
         sections.forEach(function (el) { io.observe(el); });
       })();
     </script>

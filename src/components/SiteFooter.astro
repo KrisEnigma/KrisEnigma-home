@@ -1,0 +1,89 @@
+---
+import Logo from "./Logo.astro";
+import { getLangFromUrl, useTranslations } from "../i18n/utils";
+
+interface Props {
+  tagline?: string;
+  extraLinks?: { href: string; label: string }[];
+}
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const prefix = lang === "en" ? "/en" : "";
+const { tagline = t("creator.footer.tagline"), extraLinks = [] } = Astro.props;
+const buildYear = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="site-footer-inner">
+    <div class="site-footer-brand">
+      <a href={`${prefix}/`} aria-label={t("nav.home")} class="site-footer-logo"><Logo size="text-3xl" /></a>
+      <p class="site-footer-tagline">{tagline}</p>
+    </div>
+    <nav class="site-footer-links" aria-label="Footer">
+      <a href={`${prefix}/`}>{t("nav.home")}</a>
+      <a href={`${prefix}/creator`}>{t("nav.creator")}</a>
+      <a href={`${prefix}/pro`}>{t("nav.pro")}</a>
+      <a href={`${prefix}/contact`}>{t("nav.contact")}</a>
+      {extraLinks.map((l) => (
+        <a href={l.href} target={/^https?:/.test(l.href) ? "_blank" : undefined} rel={/^https?:/.test(l.href) ? "noopener noreferrer" : undefined}>{l.label}</a>
+      ))}
+    </nav>
+  </div>
+  <div class="site-footer-base">
+    <span>© <span data-year>{buildYear}</span> KrisEnigma. {t("footer.rights")}</span>
+    <span>{t("footer.powered")}</span>
+  </div>
+</footer>
+
+<script is:inline>
+  document.querySelectorAll('[data-year]').forEach(function (n) { n.textContent = new Date().getFullYear(); });
+</script>
+
+<style>
+  .site-footer {
+    position: relative;
+    margin-top: auto;
+    border-top: 1px solid var(--kris-glass-border);
+    background: linear-gradient(180deg, rgba(7, 9, 13, 0.2), rgba(7, 9, 13, 0.85));
+  }
+  .site-footer-inner {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 48px clamp(18px, 4vw, 40px) 32px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 28px;
+  }
+  .site-footer-logo { text-decoration: none; }
+  .site-footer-tagline {
+    margin: 10px 0 0;
+    font-family: var(--kris-font-title);
+    font-style: italic;
+    color: var(--kris-muted);
+    font-size: 14px;
+  }
+  .site-footer-links { display: flex; flex-wrap: wrap; gap: 6px 22px; }
+  .site-footer-links a {
+    font-size: 13px;
+    color: var(--kris-muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .site-footer-links a:hover { color: var(--persona, var(--kris-primary)); }
+  .site-footer-base {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 18px clamp(18px, 4vw, 40px) 28px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 24px;
+    font-family: var(--kris-mono);
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    color: rgba(255, 255, 255, 0.38);
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+  }
+</style>
