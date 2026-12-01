@@ -2,6 +2,10 @@
   "name": "krisenigma-home",
   "compatibility_date": "2026-05-08",
   "assets": {
-    "directory": "./dist"
+    "directory": "./dist",
+    // /pro and /pro/ both work; pages are emitted as pro/index.html.
+    "html_handling": "auto-trailing-slash",
+    // Unknown paths get the branded 404 page (dist/404.html) with a real 404 status.
+    "not_found_handling": "404-page"
   }
 }

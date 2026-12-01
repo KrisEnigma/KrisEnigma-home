@@ -3,22 +3,27 @@ import "../styles/global.css";
 import SEOHead from "../components/SEOHead.astro";
 import Analytics from "../components/Analytics.astro";
 import SiteHeader from "../components/SiteHeader.astro";
-import { getLangFromUrl } from "../i18n/utils";
+import Signal from "../components/Signal.astro";
+import { getLangFromUrl, useTranslations } from "../i18n/utils";
 
 export interface Props {
   title: string;
   description?: string;
   canonical?: string;
   image?: string;
+  imageAlt?: string;
   type?: "website" | "article" | "profile";
-  jsonLd?: any;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
   /** Drives signal color + atmosphere composition. */
   persona?: "creator" | "pro" | "neutral";
   /** "landing" hides the small header logo (the hero carries the brand). */
   chrome?: "full" | "landing";
+  /** Error pages: keep them out of the index and skip the language redirect. */
+  noindex?: boolean;
 }
 
 const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
 
 const {
   title,
@@ -27,30 +32,63 @@ const {
     : "KrisEnigma - Músico. Gamer. Creador de Contenido.",
   canonical,
   image,
+  imageAlt,
   type = "website",
   jsonLd,
   persona = "neutral",
   chrome = "full",
+  noindex = false,
 } = Astro.props;
 ---
 
 <!doctype html>
-<html lang={lang}>
+<html lang={lang} data-no-lang-redirect={noindex ? "" : undefined}>
   <head>
     <meta charset="UTF-8" />
-    <meta name="description" content={description} />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/x-icon" href="https://files.krisenigma.com/brand/favicon.ico" />
+    <script is:inline>
+      // Language preference, before first paint so a redirect never flashes.
+      // An explicit choice (ES/EN toggle) wins; without one, only a first visit
+      // to "/" from a non-Spanish browser moves to /en/. Deep links keep their
+      // language and crawlers are never redirected.
+      (function () {
+        try {
+          var d = document.documentElement;
+          if (d.hasAttribute('data-no-lang-redirect')) return;
+          if (navigator.webdriver || /bot|crawl|spider|slurp|preview|lighthouse|headless/i.test(navigator.userAgent)) return;
+          var p = location.pathname, tail = location.search + location.hash;
+          var isEn = p === '/en' || p.indexOf('/en/') === 0;
+          var pref = localStorage.getItem('ke-lang-pref');
+          if (!pref) {
+            if (localStorage.getItem('ke-lang-seen')) return;
+            localStorage.setItem('ke-lang-seen', '1');
+            if (p !== '/') return;
+            var nav = ((navigator.languages && navigator.languages[0]) || navigator.language || '').toLowerCase();
+            if (nav && nav.indexOf('es') !== 0) location.replace('/en/' + tail);
+            return;
+          }
+          if (pref === 'en' && !isEn) location.replace('/en' + p + tail);
+          else if (pref === 'es' && isEn) location.replace((p.replace(/^\/en/, '') || '/') + tail);
+        } catch (e) { /* storage blocked: just stay on this page */ }
+      })();
+    </script>
     <meta name="theme-color" content="#07090d" />
     <meta name="color-scheme" content="dark" />
+    <link rel="preconnect" href="https://files.krisenigma.com" crossorigin />
+    <link rel="preconnect" href="https://fonts.cdnfonts.com" crossorigin />
+    <link rel="icon" href="https://files.krisenigma.com/brand/favicon.ico" sizes="any" />
+    <link rel="icon" href="/krisenigma-mark.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="sitemap" href="/sitemap.xml" />
     <link rel="stylesheet" href="https://files.krisenigma.com/brand/kris-tokens.css?v=4" />
     <!-- Aerovias: logo only (not in shared tokens) -->
-    <link rel="preload" href="https://fonts.cdnfonts.com/css/aerovias-brasil-nf" as="style" />
     <link href="https://fonts.cdnfonts.com/css/aerovias-brasil-nf" rel="stylesheet" />
-    <SEOHead title={title} description={description} canonical={canonical} image={image} type={type} jsonLd={jsonLd} />
+    <SEOHead title={title} description={description} canonical={canonical} image={image} imageAlt={imageAlt} type={type} jsonLd={jsonLd} noindex={noindex} />
     <Analytics gtagId={import.meta.env.PUBLIC_GTAG_ID} />
   </head>
   <body class:list={["antialiased", chrome !== "landing" && "overflow-x-hidden"]} data-persona={persona} data-chrome={chrome}>
+    <a class="skip-link" href="#content">{t('a11y.skip')}</a>
     <div class="atmo" aria-hidden="true">
       <div class="atmo-aurora">
         <span class="atmo-light atmo-light--a"></span>
@@ -63,31 +101,11 @@ const {
 
     <SiteHeader variant={chrome} />
 
-    <div class="site-shell">
+    <div class="site-shell" id="content" tabindex="-1">
       <slot />
     </div>
 
-    <!-- Language detection script — client-side only, does not affect crawlers -->
-    <script is:inline>
-      (function() {
-        var stored = localStorage.getItem('ke-lang');
-        var currentPath = window.location.pathname;
-        var isEn = currentPath.startsWith('/en');
-
-        if (!stored) {
-          var browserLang = (navigator.language || '').toLowerCase();
-          stored = browserLang.startsWith('es') ? 'es' : 'en';
-          localStorage.setItem('ke-lang', stored);
-        }
-
-        if (stored === 'en' && !isEn) {
-          window.location.replace('/en' + (currentPath === '/' ? '/' : currentPath));
-        } else if (stored === 'es' && isEn) {
-          var newPath = currentPath.replace(/^\/en/, '') || '/';
-          window.location.replace(newPath);
-        }
-      })();
-    </script>
+    <Signal lang={lang} />
 
     <!-- Scroll-reveal for .page-section elements -->
     <script is:inline>
@@ -106,6 +124,10 @@ const {
           });
         }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
         sections.forEach(function (el) { io.observe(el); });
+        // Print and "find in page" must never hit invisible sections.
+        window.addEventListener('beforeprint', function () {
+          sections.forEach(function (el) { el.classList.add('is-in'); });
+        });
       })();
     </script>
   </body>

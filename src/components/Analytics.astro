@@ -1,97 +1,50 @@
 ---
-// Componente para analytics y monitoreo de rendimiento
+// Google Analytics 4 (only when PUBLIC_GTAG_ID is set at build time) plus
+// lightweight event wiring: page timing, JS errors and [data-track] clicks.
+interface Props { gtagId?: string }
 const { gtagId } = Astro.props;
+const id = gtagId && /^G-[A-Z0-9]+$/i.test(gtagId) ? gtagId : undefined;
 ---
 
-<!-- Google Analytics 4 -->{
-  gtagId && (
-    <>
-      {" "}
-      <script
-        is:inline
-        async
-        src={`https://www.googletagmanager.com/gtag/js?id=${gtagId}`}
-      />
-      <script
-        is:inline
-        set:html={`
+{id && (
+  <>
+    <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${id}`}></script>
+    <script is:inline define:vars={{ id }}>
       window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', '${gtagId}', {
-        page_title: document.title,
-        page_location: window.location.href,
-      });
-    `}
-      />
-    </>
-  )
-}
-
-<!-- Performance Monitoring -->
-<script is:inline set:html={`(function(){
-  // Basic performance monitoring
-  window.addEventListener("load", function(){
-    try {
-      var navigation = performance.getEntriesByType("navigation")[0];
-      if (navigation) {
-        var loadTime = (navigation.loadEventEnd || 0) - (navigation.loadEventStart || 0);
-        console.log("Page Load Time:", loadTime + "ms");
-        if (typeof window.gtag !== "undefined") {
-          window.gtag("event", "page_load_time", {
-            event_category: "Performance",
-            value: Math.round(loadTime),
-            non_interaction: true
-          });
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      window.gtag('js', new Date());
+      window.gtag('config', id);
+    </script>
+    <script is:inline>
+      (function () {
+        function send(name, params) {
+          try { if (typeof window.gtag === 'function') window.gtag('event', name, params); } catch (e) {}
         }
-      }
-    } catch (e) {
-      // ignore diagnostics/runtime gaps
-    }
-  });
 
-  // Error tracking
-  window.addEventListener("error", function(event){
-    try {
-      console.error("JavaScript Error:", {
-        message: event.message,
-        filename: event.filename,
-        lineno: event.lineno,
-        colno: event.colno,
-        error: event.error
-      });
-      if (typeof window.gtag !== "undefined") {
-        window.gtag("event", "exception", {
-          description: event.message,
-          fatal: false
+        // Full page load time. loadEventEnd is only filled in after the load
+        // handlers return, so read it on the next tick (it is 0 inside "load").
+        window.addEventListener('load', function () {
+          setTimeout(function () {
+            var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+            if (!nav || !nav.loadEventEnd) return;
+            send('page_load_time', { event_category: 'Performance', value: Math.round(nav.loadEventEnd - nav.startTime), non_interaction: true });
+          }, 0);
         });
-      }
-    } catch (e) {}
-  });
 
-  window.addEventListener("unhandledrejection", function(event){
-    try {
-      console.error("Unhandled Promise Rejection:", event.reason);
-      if (typeof window.gtag !== "undefined") {
-        window.gtag("event", "exception", {
-          description: "Unhandled Promise Rejection: " + event.reason,
-          fatal: false
+        window.addEventListener('error', function (e) {
+          send('exception', { description: String(e.message).slice(0, 150), fatal: false });
         });
-      }
-    } catch (e) {}
-  });
+        window.addEventListener('unhandledrejection', function (e) {
+          send('exception', { description: ('Unhandled rejection: ' + (e.reason && e.reason.message || e.reason)).slice(0, 150), fatal: false });
+        });
 
-  // CTA click tracking — fires for any element with data-track attribute
-  document.addEventListener('click', function(e) {
-    try {
-      var el = e.target.closest('[data-track]');
-      if (!el || typeof window.gtag === 'undefined') return;
-      window.gtag('event', el.dataset.track, {
-        event_category: 'CTA',
-        event_label: el.dataset.label || el.textContent.trim().slice(0, 50),
-        value: 1
-      });
-    } catch (e) {}
-  });
-})();
-`}></script>
+        // CTA tracking: any element with data-track="event_name" [data-label]
+        document.addEventListener('click', function (e) {
+          var el = e.target && e.target.closest && e.target.closest('[data-track]');
+          if (!el) return;
+          send(el.dataset.track, { event_category: 'CTA', event_label: el.dataset.label || (el.textContent || '').trim().slice(0, 50), value: 1 });
+        });
+      })();
+    </script>
+  </>
+)}

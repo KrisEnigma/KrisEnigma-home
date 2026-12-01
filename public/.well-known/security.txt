@@ -1,0 +1,6 @@
+# Found a security issue on krisenigma.com or one of its projects?
+# Thank you! Please write first and give me a moment to fix it before going public.
+Contact: mailto:kris@krisenigma.com
+Expires: 2027-11-30T23:59:00.000Z
+Preferred-Languages: es, en
+Canonical: https://krisenigma.com/.well-known/security.txt

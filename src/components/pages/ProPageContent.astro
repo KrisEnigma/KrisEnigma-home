@@ -3,6 +3,7 @@ import Layout from "../../layouts/Layout.astro";
 import SiteFooter from "../SiteFooter.astro";
 import SiteFavicon from "../SiteFavicon.astro";
 import { useTranslations } from "../../i18n/utils";
+import { SITE_URL, social } from "../../data/person";
 
 interface Props {
   lang: 'es' | 'en';
@@ -11,15 +12,15 @@ const { lang } = Astro.props;
 const t = useTranslations(lang);
 const prefix = lang === 'en' ? '/en' : '';
 
+const layoutTitle = "Kris Escobar | AI Solutions & Full-Stack Developer";
 const layoutDesc = lang === 'en'
-  ? "AI Support Specialist at ElevenLabs. Full-stack developer. Independent projects in production. Targeting AI Solutions Engineering roles."
-  : "AI Support Specialist en ElevenLabs. Desarrollador full-stack. Proyectos propios en producción. Apuntando a AI Solutions Engineering.";
+  ? `${t('pro.role')} at ${t('pro.company')}. Full-stack developer with independent projects in production. Targeting AI Solutions Engineering roles.`
+  : `${t('pro.role')} en ${t('pro.company')}. Desarrollador full-stack con proyectos propios en producción. Apuntando a AI Solutions Engineering.`;
 
 const roleSinceLine = lang === 'en'
   ? `${t('pro.since')} · ~35 tickets/day · Full English environment`
   : `${t('pro.since')} · ~35 tickets/día · 100% en inglés`;
 
-const visitLabel = lang === 'en' ? 'Visit' : 'Visitar';
 
 const crosslinkText = lang === 'en'
   ? "The other side: music and games, as KrisEnigma."
@@ -33,6 +34,7 @@ const heroSupport = lang === 'en'
   : `${t('pro.role')} en ${t('pro.company')}. ${t('pro.targeting')}.`;
 const presentLabel = lang === 'en' ? "Nov 2024 – present" : "Nov 2024 – hoy";
 const liveLabel = lang === 'en' ? "Live sites" : "Sitios en vivo";
+const ossLabel = lang === 'en' ? "Open source" : "Código abierto";
 const labLabel = lang === 'en' ? "Lab & infrastructure" : "Lab e infraestructura";
 const selfHostedTag = lang === 'en' ? "Self-hosted" : "Autoalojado";
 const tercerOjoYears = String(new Date().getFullYear() - 2006);
@@ -71,8 +73,8 @@ const liveProjects: Project[] = lang === 'en' ? [
     name: "krisenigma.com",
     url: "https://krisenigma.com",
     years: null,
-    desc: "The site you're on. CI/CD, Cloudflare Pages Functions, spam protection and production-grade security headers.",
-    tech: ["Astro", "TypeScript", "Tailwind", "Cloudflare Pages", "Resend", "GitHub Actions"],
+    desc: "The site you're on. Static Astro on Cloudflare Workers, a Worker mailer with spam protection, CI on GitHub Actions and production-grade security headers.",
+    tech: ["Astro", "TypeScript", "Tailwind", "Cloudflare Workers", "Resend", "Playwright", "GitHub Actions"],
   },
 ] : [
   {
@@ -100,9 +102,26 @@ const liveProjects: Project[] = lang === 'en' ? [
     name: "krisenigma.com",
     url: "https://krisenigma.com",
     years: null,
-    desc: "El sitio en el que estás. CI/CD, Cloudflare Pages Functions, anti-spam y headers de seguridad HTTP de nivel producción.",
-    tech: ["Astro", "TypeScript", "Tailwind", "Cloudflare Pages", "Resend", "GitHub Actions"],
+    desc: "El sitio en el que estás. Astro estático sobre Cloudflare Workers, un Worker de correo con anti-spam, CI en GitHub Actions y headers de seguridad HTTP de nivel producción.",
+    tech: ["Astro", "TypeScript", "Tailwind", "Cloudflare Workers", "Resend", "Playwright", "GitHub Actions"],
   },
+];
+
+const ossProjects: Project[] = [
+  {
+    name: "CouchDoom",
+    url: "https://github.com/KrisEnigma/couch-doom",
+    years: null,
+    desc: lang === 'en'
+      ? "Fullscreen, controller-first front end for Doom presets from DoomRunner, ZDL and Doom Launcher. Built for the couch and the Steam Deck; released for Windows, macOS and Linux. MIT licensed."
+      : "Front end a pantalla completa, pensado para control, que lanza los presets de Doom de DoomRunner, ZDL y Doom Launcher. Hecho para el sillón y el Steam Deck; con releases para Windows, macOS y Linux. Licencia MIT.",
+    tech: ["Python", "pygame-ce", "GitHub Actions", "Cross-platform"],
+  },
+];
+
+const linkedGroups = [
+  { label: liveLabel, items: liveProjects },
+  { label: ossLabel, items: ossProjects },
 ];
 
 const labProjects: Project[] = lang === 'en' ? [
@@ -117,8 +136,8 @@ const labProjects: Project[] = lang === 'en' ? [
     name: "Home Server",
     url: null,
     years: null,
-    desc: "Mini server I put together at home. Runs Homepage, Home Assistant, Cockpit, PiHole, Plex and qBittorrent; some in Docker, some on bare metal, whatever fits each service.",
-    tech: ["Docker", "Home Assistant", "PiHole", "Linux", "Cockpit"],
+    desc: "An HP ProDesk I set up as a home server on Ubuntu Server 24.04 LTS. A Docker stack runs Jellyfin, Pi-hole, Caddy and Home Assistant, and I manage the box through Cockpit.",
+    tech: ["Ubuntu Server", "Docker", "Jellyfin", "Pi-hole", "Caddy", "Home Assistant", "Cockpit"],
   },
   {
     name: "Oracle Cloud VPS",
@@ -139,8 +158,8 @@ const labProjects: Project[] = lang === 'en' ? [
     name: "Home Server",
     url: null,
     years: null,
-    desc: "Mini servidor armado en casa. Corre Homepage, Home Assistant, Cockpit, PiHole, Plex y qBittorrent; algunos en Docker, otros en bare metal, según lo que le acomode a cada servicio.",
-    tech: ["Docker", "Home Assistant", "PiHole", "Linux", "Cockpit"],
+    desc: "Un HP ProDesk que armé como servidor en casa, con Ubuntu Server 24.04 LTS. Un stack en Docker corre Jellyfin, Pi-hole, Caddy y Home Assistant, y administro el equipo desde Cockpit.",
+    tech: ["Ubuntu Server", "Docker", "Jellyfin", "Pi-hole", "Caddy", "Home Assistant", "Cockpit"],
   },
   {
     name: "Oracle Cloud VPS",
@@ -151,20 +170,20 @@ const labProjects: Project[] = lang === 'en' ? [
   },
 ];
 const stack = lang === 'en' ? [
-  { label: "Languages & Frameworks", items: "Node.js · React · Next.js 14 · Astro · TypeScript · JavaScript ES6+ · HTML5/CSS3 · C# · Cloudflare Workers/D1" },
+  { label: "Languages & Frameworks", items: "Node.js · React · Next.js 14 · Astro · TypeScript · JavaScript ES6+ · Python · HTML5/CSS3 · C# · Cloudflare Workers/D1" },
   { label: "Web Development", items: "Custom sites · WordPress · Responsive design · Deploy and maintenance · 20+ years of independent projects in production" },
   { label: "AI & LLMs", items: "Ollama · RAG pipeline · Open WebUI · ElevenLabs API · Claude · ChatGPT · Gemini" },
   { label: "Databases", items: "Supabase (PostgreSQL) · Firebase · Cloudflare D1 · MySQL" },
-  { label: "Infrastructure", items: "Linux · Docker · Oracle Cloud VPS · Cloudflare Pages Functions · GitHub Actions · Vercel · Wrangler CLI" },
+  { label: "Infrastructure", items: "Linux · Docker · Caddy · Oracle Cloud VPS · Cloudflare Workers · GitHub Actions · Vercel · Wrangler CLI" },
   { label: "Support & Ops", items: "Zendesk · Salesforce · Postman · Parahelp · Sigma · Posthog · Sendgrid · Asana" },
   { label: "Media & Broadcast", items: "OBS Studio · vMix · Streamlabs · StreamElements · Adobe Premiere · Audition · DaVinci Resolve" },
   { label: "Visual Design", items: "Brand identity · Stream overlays · Video graphics · Photoshop · DaVinci Resolve" },
 ] : [
-  { label: "Lenguajes & Frameworks", items: "Node.js · React · Next.js 14 · Astro · TypeScript · JavaScript ES6+ · HTML5/CSS3 · C# · Cloudflare Workers/D1" },
+  { label: "Lenguajes & Frameworks", items: "Node.js · React · Next.js 14 · Astro · TypeScript · JavaScript ES6+ · Python · HTML5/CSS3 · C# · Cloudflare Workers/D1" },
   { label: "Desarrollo Web", items: "Sitios a medida · WordPress · Diseño responsive · Deploy y mantenimiento · 20+ años de proyectos propios en producción" },
   { label: "AI & LLMs", items: "Ollama · RAG pipeline · Open WebUI · ElevenLabs API · Claude · ChatGPT · Gemini" },
   { label: "Bases de datos", items: "Supabase (PostgreSQL) · Firebase · Cloudflare D1 · MySQL" },
-  { label: "Infraestructura", items: "Linux · Docker · Oracle Cloud VPS · Cloudflare Pages Functions · GitHub Actions · Vercel · Wrangler CLI" },
+  { label: "Infraestructura", items: "Linux · Docker · Caddy · Oracle Cloud VPS · Cloudflare Workers · GitHub Actions · Vercel · Wrangler CLI" },
   { label: "Soporte & Ops", items: "Zendesk · Salesforce · Postman · Parahelp · Sigma · Posthog · Sendgrid · Asana" },
   { label: "Media & Broadcast", items: "OBS Studio · vMix · Streamlabs · StreamElements · Adobe Premiere · Audition · DaVinci Resolve" },
   { label: "Diseño Visual", items: "Brand identity · Stream overlays · Video graphics · Photoshop · DaVinci Resolve" },
@@ -235,9 +254,31 @@ const experience = lang === 'en' ? [
 ];
 ---
 
-<Layout title="Kris Escobar | AI Solutions & Full-Stack Developer" description={layoutDesc} persona="pro">
+<Layout
+  title={layoutTitle}
+  description={layoutDesc}
+  persona="pro"
+  type="profile"
+  image={`/og/pro-${lang}.jpg`}
+  imageAlt={layoutTitle}
+  jsonLd={{
+    "@type": "ProfilePage",
+    "@id": `${SITE_URL}${prefix}/pro/#page`,
+    url: `${SITE_URL}${prefix}/pro/`,
+    name: layoutTitle,
+    inLanguage: lang,
+    mainEntity: {
+      "@id": `${SITE_URL}/#person`,
+      jobTitle: t('pro.role'),
+      worksFor: { "@type": "Organization", name: "ElevenLabs", url: "https://elevenlabs.io" },
+      knowsAbout: ["Full-stack development", "TypeScript", "React", "Node.js", "Python", "Cloudflare Workers", "LLMs", "RAG", "Technical support"],
+      knowsLanguage: ["es", "en"],
+    },
+  }}
+>
   <!-- Hero -->
-  <header class="p-hero pro-hero">
+  <main class="pro-main">
+  <section class="p-hero pro-hero">
     <div class="p-hero-media" style="--focal: 52% 30%; --focal-m: 52% 25%;">
       <img src="/kriscode.webp" alt="" loading="eager" fetchpriority="high" width="1536" height="1024" />
     </div>
@@ -248,25 +289,25 @@ const experience = lang === 'en' ? [
         <p class="p-hero-support rise" style="--d: .5s">{heroSupport}</p>
 
         <div class="p-hero-actions rise" style="--d: .65s">
-          <a href="/cv.pdf" download class="btn btn--solid" data-track="cta_click" data-label="pro_cv_download">
+          <a href="/cv.pdf" download="Kris-Escobar-CV.pdf" type="application/pdf" class="btn btn--solid" data-track="cta_click" data-label="pro_cv_download">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
             {t('pro.cv.label')}
           </a>
-          <a href="https://github.com/KrisEnigma" target="_blank" rel="noopener noreferrer" class="btn btn--glass" data-track="cta_click" data-label="pro_github">
+          <a href={social.github} target="_blank" rel="noopener noreferrer" class="btn btn--glass" data-track="cta_click" data-label="pro_github">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
             {t('pro.github.label')}
           </a>
-          <a href="https://linkedin.com/in/krisescobar" target="_blank" rel="noopener noreferrer" class="btn btn--glass" data-track="cta_click" data-label="pro_linkedin">
+          <a href={social.linkedin} target="_blank" rel="noopener noreferrer" class="btn btn--glass" data-track="cta_click" data-label="pro_linkedin">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
             {t('pro.linkedin.label')}
           </a>
-          <a href={`${prefix}/contact`} class="btn btn--text" data-track="cta_click" data-label="pro_contact_cta">{t('pro.contact.label')} →</a>
+          <a href={`${prefix}/contact/`} class="btn btn--text" data-track="cta_click" data-label="pro_contact_cta">{t('pro.contact.label')} →</a>
         </div>
       </div>
     </div>
-  </header>
+  </section>
 
-  <main class="pro-main">
+  
     <!-- Current role -->
     <section class="sec page-section">
       <div class="sec-head">
@@ -321,24 +362,28 @@ const experience = lang === 'en' ? [
       </div>
 
       <div class="proj-groups">
-        <p class="rows-label">{liveLabel}</p>
-        <div class="rows">
-          {liveProjects.map((p, i) => (
-            <a href={p.url!} target="_blank" rel="noopener noreferrer" class="row" aria-label={`${visitLabel} ${p.name}`} data-track="cta_click" data-label={`pro_project_${p.name.toLowerCase().replace(/\s+/g, '_')}`}>
-              <span class="row-index">{String(i + 1).padStart(2, '0')}</span>
-              <span class="row-title">
-                <SiteFavicon url={p.url!} label={p.name} />
-                {p.name}
-                {p.years && <span class="proj-years">{p.years} {t('pro.years.active')}</span>}
-              </span>
-              <span class="row-sub">
-                {p.desc}
-                <span class="proj-tech">{p.tech.join(' / ')}</span>
-              </span>
-              <span class="row-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-            </a>
-          ))}
-        </div>
+        {linkedGroups.map((g) => (
+          <>
+            <p class="rows-label">{g.label}</p>
+            <div class="rows">
+              {g.items.map((p, i) => (
+                <a href={p.url!} target="_blank" rel="noopener noreferrer" class="row" data-track="cta_click" data-label={`pro_project_${p.name.toLowerCase().replace(/\s+/g, '_')}`}>
+                  <span class="row-index">{String(i + 1).padStart(2, '0')}</span>
+                  <span class="row-title">
+                    <SiteFavicon url={p.url!} label={p.name} />
+                    {p.name}
+                    {p.years && <span class="proj-years">{p.years} {t('pro.years.active')}</span>}
+                  </span>
+                  <span class="row-sub">
+                    {p.desc}
+                    <span class="proj-tech">{p.tech.join(' / ')}</span>
+                  </span>
+                  <span class="row-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+                </a>
+              ))}
+            </div>
+          </>
+        ))}
 
         <p class="rows-label rows-label--lab">{labLabel}</p>
         <div class="rows">
@@ -375,8 +420,8 @@ const experience = lang === 'en' ? [
 
     <!-- Crossover -->
     <div class="crossover-wrap page-section">
-      <a href={`${prefix}/creator`} class="crossover crossover--to-creator" style="--focal: 55% 25%;" data-track="cta_click" data-label="pro_to_creator">
-        <img src="/kriswave.webp" alt="" loading="lazy" />
+      <a href={`${prefix}/creator/`} class="crossover crossover--to-creator" style="--focal: 55% 25%;" data-track="cta_click" data-label="pro_to_creator">
+        <img src="/kriswave.webp" alt="" width="1440" height="960" loading="lazy" decoding="async" />
         <span class="crossover-kicker">KrisEnigma · {t('nav.creator')}</span>
         <span class="crossover-title">{crosslinkText}</span>
         <span class="crossover-cta">
@@ -390,8 +435,8 @@ const experience = lang === 'en' ? [
   <SiteFooter
     tagline={t('pro.tagline')}
     extraLinks={[
-      { href: "https://github.com/KrisEnigma", label: "GitHub" },
-      { href: "https://linkedin.com/in/krisescobar", label: "LinkedIn" },
+      { href: social.github, label: "GitHub" },
+      { href: social.linkedin, label: "LinkedIn" },
     ]}
   />
 </Layout>

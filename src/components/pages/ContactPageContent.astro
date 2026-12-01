@@ -2,6 +2,7 @@
 import Layout from "../../layouts/Layout.astro";
 import SiteFooter from "../SiteFooter.astro";
 import { useTranslations } from "../../i18n/utils";
+import { CONTACT_EMAIL } from "../../data/person";
 
 interface Props {
   lang: 'es' | 'en';
@@ -47,19 +48,24 @@ const optValues = lang === 'en'
       </ul>
 
       <p class="contact-mail rise" style="--d: .75s">
-        {orEmail} <a href="mailto:contacto@krisenigma.com">contacto@krisenigma.com</a>
+        {orEmail} <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
       </p>
     </div>
 
     <div class="contact-panel glass-panel rise" style="--d: .35s">
-      <form id="contactForm" class="contact-form" novalidate autocomplete="off"
+      <form id="contactForm" class="contact-form" novalidate
         data-success={t('contact.success')}
         data-error={t('contact.error')}
         data-required={t('contact.required')}
+        data-invalid-email={t('contact.invalid.email')}
+        data-too-fast={t('contact.too.fast')}
+        data-rate={t('contact.rate')}
         data-sending={t('contact.sending')}
         data-submit={t('contact.submit')}
       >
-        <div style="display:none;">
+        <!-- Honeypot: invisible to people and screen readers, irresistible to bots. -->
+        <div class="hp" aria-hidden="true">
+          <label for="urltrap">Website</label>
           <input type="text" id="urltrap" name="urltrap" tabindex="-1" autocomplete="off" />
         </div>
 
@@ -70,7 +76,7 @@ const optValues = lang === 'en'
           </div>
           <div class="form-group">
             <label for="email">Email <span class="required" aria-hidden="true">*</span></label>
-            <input type="email" id="email" name="email" required autocomplete="email" placeholder={t('contact.email.placeholder')} />
+            <input type="email" id="email" name="email" required maxlength="254" autocomplete="email" inputmode="email" spellcheck="false" placeholder={t('contact.email.placeholder')} />
           </div>
         </div>
 
@@ -101,7 +107,8 @@ const optValues = lang === 'en'
 
         <div class="form-group">
           <label for="message">{t('contact.message')} <span class="required" aria-hidden="true">*</span></label>
-          <textarea id="message" name="message" rows="6" required placeholder={t('contact.message.placeholder')}></textarea>
+          <textarea id="message" name="message" rows="6" required minlength="2" maxlength="5000" placeholder={t('contact.message.placeholder')} aria-describedby="messageCount"></textarea>
+          <span id="messageCount" class="char-count" aria-live="off">0 / 5000</span>
         </div>
 
         <div class="form-foot">
@@ -112,10 +119,10 @@ const optValues = lang === 'en'
     </div>
   </main>
 
-  <SiteFooter tagline={t('contact.subtitle')} extraLinks={[{ href: "mailto:contacto@krisenigma.com", label: "Mail" }]} />
+  <SiteFooter tagline={t('contact.subtitle')} extraLinks={[{ href: `mailto:${CONTACT_EMAIL}`, label: "Mail" }]} />
 </Layout>
 
-<script src="/contact.js" is:inline></script>
+<script src="/contact.js" is:inline defer></script>
 
 <style>
   .contact {
@@ -241,6 +248,14 @@ const optValues = lang === 'en'
   select optgroup { color: rgba(255, 255, 255, 0.55); font-style: normal; }
 
   textarea { resize: vertical; min-height: 150px; line-height: 1.6; }
+  .char-count {
+    align-self: flex-end;
+    font-family: var(--kris-mono);
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.45);
+  }
+  :global(.char-count.is-near) { color: var(--kris-warn, #f5c542); }
+  .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
 
   .form-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 18px; }
   button[type="submit"] { border: 0; min-width: 190px; }

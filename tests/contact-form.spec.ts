@@ -1,32 +1,70 @@
-import { test, expect } from "@playwright/test";
+import { test, expect, type Page } from '@playwright/test';
+import { blockExternal } from './helpers';
 
-const contactUrl = process.env.CONTACT_URL ?? "http://127.0.0.1:4500/contact";
+const MAILER = 'https://mailer.krisenigma.workers.dev/';
 
-test("bloquea bots (honeypot y tiempo)", async ({ page }) => {
-  await page.goto(contactUrl);
-  await page.evaluate(() => {
-    const el = document.querySelector('input[name="urltrap"]');
-    if (el) (el as HTMLInputElement).value = "bot";
-  });
-  await page.fill('input[name="name"]', "Bot");
-  await page.fill('input[name="email"]', "bot@email.com");
-  await page.selectOption('select[name="subject"]', "Preguntas");
-  await page.fill('textarea[name="message"]', "Mensaje spam");
-  await page.click('button[type="submit"]');
-  await page.waitForSelector("#thankyouMessage:not(.hidden)");
-  const errorText = await page.textContent("#thankyouMessage");
-  expect(errorText).toMatch(/Spam|spam/i);
+async function fill(page: Page) {
+  await page.fill('#name', 'Test User');
+  await page.fill('#email', 'testuser@email.com');
+  await page.selectOption('#subject', { index: 1 });
+  await page.fill('#message', 'Mensaje legítimo');
+}
+
+test.beforeEach(async ({ page }) => {
+  await blockExternal(page);
 });
 
-test("permite envío válido", async ({ page }) => {
-  await page.goto(contactUrl);
-  await page.fill('input[name="name"]', "Test User");
-  await page.fill('input[name="email"]', "testuser@email.com");
-  await page.selectOption('select[name="subject"]', "Preguntas");
-  await page.fill('textarea[name="message"]', "Mensaje legítimo");
-  await page.waitForTimeout(4000);
-  await page.click('button[type="submit"]');
-  await page.waitForSelector("#thankyouMessage:not(.hidden)");
-  const successText = await page.textContent("#thankyouMessage");
-  expect(successText).toMatch(/Gracias|Thanks|mensaje/i);
+test('flags empty and invalid fields without calling the mailer', async ({ page }) => {
+  let called = false;
+  await page.route(MAILER, (r) => { called = true; return r.fulfill({ json: { success: true } }); });
+  await page.goto('/contact/');
+  await page.click('#submitBtn');
+  await expect(page.locator('#thankyouMessage')).toHaveText(/obligatorios/);
+  await expect(page.locator('#name')).toHaveAttribute('aria-invalid', 'true');
+  await expect(page.locator('#name')).toBeFocused();
+
+  await fill(page);
+  await page.fill('#email', 'nope@nope');
+  await page.click('#submitBtn');
+  await expect(page.locator('#thankyouMessage')).toHaveText(/email/i);
+  expect(called).toBe(false);
+});
+
+test('sends a valid message and resets the form', async ({ page }) => {
+  let payload: Record<string, unknown> = {};
+  await page.route(MAILER, async (r) => {
+    payload = r.request().postDataJSON();
+    await r.fulfill({ json: { success: true, id: 'x' } });
+  });
+  await page.goto('/contact/');
+  await fill(page);
+  await page.click('#submitBtn');
+  await expect(page.locator('#thankyouMessage')).toHaveText(/Gracias/);
+  await expect(page.locator('#message')).toHaveValue('');
+  expect(payload).toMatchObject({ name: 'Test User', email: 'testuser@email.com', urltrap: '', lang: 'es' });
+  expect(typeof payload.formStart).toBe('number');
+});
+
+test('shows mailer errors in the page language, not the server wording', async ({ page }) => {
+  await page.route(MAILER, (r) => r.fulfill({ status: 400, json: { success: false, code: 'too_fast', error: 'Spam detectado (tiempo)' } }));
+  await page.goto('/en/contact/');
+  await fill(page);
+  await page.click('#submitBtn');
+  await expect(page.locator('#thankyouMessage')).toHaveText(/That was quick/);
+  await expect(page.locator('#submitBtn')).toBeEnabled();
+});
+
+test('network failure keeps the message so nothing is lost', async ({ page }) => {
+  await page.route(MAILER, (r) => r.abort());
+  await page.goto('/contact/');
+  await fill(page);
+  await page.click('#submitBtn');
+  await expect(page.locator('#thankyouMessage')).toHaveText(/Error al enviar/);
+  await expect(page.locator('#message')).toHaveValue('Mensaje legítimo');
+});
+
+test('message counter tracks length', async ({ page }) => {
+  await page.goto('/contact/');
+  await page.fill('#message', 'hola');
+  await expect(page.locator('#messageCount')).toHaveText('4 / 5000');
 });

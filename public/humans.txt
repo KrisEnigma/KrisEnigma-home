@@ -1,0 +1,14 @@
+/* TEAM */
+  Design, code, words: Kris Escobar (KrisEnigma)
+  Site: https://krisenigma.com
+  From: Santiago, Chile
+
+/* SITE */
+  Built with: Astro, Tailwind CSS, TypeScript
+  Served by: Cloudflare Workers (static assets) + a Worker mailer on Resend
+  Tested with: Playwright, node:test
+  Source: https://github.com/KrisEnigma/KrisEnigma-home
+
+/* THANKS */
+  Everyone who has played Tercer Ojo since 2006.
+  Psst: ↑ ↑ ↓ ↓ ← → ← → B A

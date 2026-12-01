@@ -230,7 +230,7 @@
   font-family: var(--kris-mono);
   font-size: 11px;
   letter-spacing: 0.05em;
-  color: rgba(255, 255, 255, 0.42);
+  color: rgba(255, 255, 255, 0.55);
 }
 
 .fork-foot-links { display: flex; flex-wrap: wrap; gap: 6px 20px; }

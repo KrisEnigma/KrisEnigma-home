@@ -1,0 +1,132 @@
+---
+/**
+ * Little gifts for curious visitors:
+ *  - a greeting in the browser console (for the devs and recruiters who peek);
+ *  - the Konami code (↑↑↓↓←→←→BA) flips the site into "Psycho Crusher mode".
+ * Zero dependencies, nothing loads until the code is entered.
+ */
+import { useTranslations, type Lang } from "../i18n/utils";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const contact = lang === "en" ? "/en/contact/" : "/contact/";
+const pro = lang === "en" ? "/en/pro/" : "/pro/";
+---
+
+<div
+  class="egg"
+  data-egg
+  role="status"
+  aria-live="polite"
+  hidden
+  data-lang={lang}
+  data-pro={pro}
+>
+  <p class="egg-title">{t("egg.title")}</p>
+  <p class="egg-body">{t("egg.body")} <a href={contact}>→</a></p>
+  <button type="button" class="egg-close" data-egg-close aria-label={t("egg.close")}>×</button>
+</div>
+
+<script is:inline>
+  (function () {
+    var egg = document.querySelector('[data-egg]');
+    if (!egg || window.__keSignal) return;
+    window.__keSignal = true;
+    var en = egg.getAttribute('data-lang') === 'en';
+
+    try {
+      var big = 'font: italic 700 28px system-ui, sans-serif; color: #00e1af; text-shadow: 2px 2px 0 #7a53dd;';
+      var small = 'font: 13px ui-monospace, monospace; color: #a0aec0;';
+      console.log('%cKrisEnigma', big);
+      console.log('%c' + (en
+        ? 'Hi, curious one. This site is hand-built with Astro and served from Cloudflare.\nSource: https://github.com/KrisEnigma/KrisEnigma-home\nHiring? ' + location.origin + egg.getAttribute('data-pro') + '\nGamers know the code. ↑↑↓↓←→←→BA'
+        : 'Hola, curioso. Este sitio está hecho a mano con Astro y servido desde Cloudflare.\nCódigo: https://github.com/KrisEnigma/KrisEnigma-home\n¿Buscas a alguien? ' + location.origin + egg.getAttribute('data-pro') + '\nLos gamers saben el código. ↑↑↓↓←→←→BA'), small);
+    } catch (e) {}
+
+    var seq = ['arrowup', 'arrowup', 'arrowdown', 'arrowdown', 'arrowleft', 'arrowright', 'arrowleft', 'arrowright', 'b', 'a'];
+    var pos = 0, timer;
+    function hide() {
+      egg.hidden = true;
+      document.documentElement.classList.remove('egg-on');
+    }
+    function fire() {
+      document.documentElement.classList.add('egg-on');
+      egg.hidden = false;
+      clearTimeout(timer);
+      timer = setTimeout(hide, 9000);
+      if (typeof window.gtag === 'function') window.gtag('event', 'konami_code', { event_category: 'Easter egg' });
+    }
+    document.addEventListener('keydown', function (e) {
+      var t = e.target;
+      if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable)) return;
+      var k = (e.key || '').toLowerCase();
+      pos = k === seq[pos] ? pos + 1 : (k === seq[0] ? 1 : 0);
+      if (pos === seq.length) { pos = 0; fire(); }
+      else if (k === 'escape' && !egg.hidden) hide();
+    });
+    egg.querySelector('[data-egg-close]').addEventListener('click', hide);
+  })();
+</script>
+
+<style>
+  .egg {
+    position: fixed;
+    z-index: 80;
+    left: 0;
+    right: 0;
+    margin-inline: auto;
+    bottom: max(20px, env(safe-area-inset-bottom));
+    width: min(440px, calc(100vw - 32px));
+    padding: 16px 44px 16px 18px;
+    border-radius: var(--kris-radius);
+    background: rgba(7, 9, 13, 0.88);
+    border: 1px solid color-mix(in srgb, var(--kris-primary) 55%, transparent);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--kris-accent) 18%, transparent), 0 20px 60px rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    animation: rise 0.6s var(--ease-out) both;
+  }
+  .egg[hidden] { display: none; }
+  .egg-title {
+    margin: 0;
+    font-family: var(--kris-font-title);
+    font-style: italic;
+    font-size: 1.35rem;
+    line-height: 1.2;
+    background: linear-gradient(-45deg, var(--kris-accent), var(--kris-primary));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .egg-body { margin: 6px 0 0; font-size: 14px; color: var(--kris-muted); }
+  .egg-body a { color: var(--kris-primary); text-decoration: none; font-weight: 700; }
+  .egg-close {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 32px;
+    height: 32px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--kris-muted);
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .egg-close:hover { color: var(--kris-text); background: rgba(255, 255, 255, 0.06); }
+
+  /* The whole atmosphere shifts frequency while the egg is on. */
+  :global(html.egg-on .atmo-aurora) { animation: egg-hue 2.4s linear infinite; }
+  :global(html.egg-on .ke-logo) { animation: egg-glitch 0.35s steps(2) 6; }
+  @keyframes egg-hue { to { filter: hue-rotate(360deg) saturate(1.6); } }
+  @keyframes egg-glitch {
+    0% { transform: translate(0); text-shadow: none; }
+    50% { transform: translate(-2px, 1px); text-shadow: 3px 0 var(--kris-accent), -3px 0 var(--kris-primary); }
+    100% { transform: translate(1px, -1px); text-shadow: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :global(html.egg-on .atmo-aurora), :global(html.egg-on .ke-logo) { animation: none; }
+  }
+</style>

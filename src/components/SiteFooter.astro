@@ -19,11 +19,11 @@ const buildYear = new Date().getFullYear();
       <a href={`${prefix}/`} aria-label={t("nav.home")} class="site-footer-logo"><Logo size="text-3xl" /></a>
       <p class="site-footer-tagline">{tagline}</p>
     </div>
-    <nav class="site-footer-links" aria-label="Footer">
+    <nav class="site-footer-links" aria-label={lang === "en" ? "Footer" : "Pie de página"}>
       <a href={`${prefix}/`}>{t("nav.home")}</a>
-      <a href={`${prefix}/creator`}>{t("nav.creator")}</a>
-      <a href={`${prefix}/pro`}>{t("nav.pro")}</a>
-      <a href={`${prefix}/contact`}>{t("nav.contact")}</a>
+      <a href={`${prefix}/creator/`}>{t("nav.creator")}</a>
+      <a href={`${prefix}/pro/`}>{t("nav.pro")}</a>
+      <a href={`${prefix}/contact/`}>{t("nav.contact")}</a>
       {extraLinks.map((l) => (
         <a href={l.href} target={/^https?:/.test(l.href) ? "_blank" : undefined} rel={/^https?:/.test(l.href) ? "noopener noreferrer" : undefined}>{l.label}</a>
       ))}
@@ -83,7 +83,7 @@ const buildYear = new Date().getFullYear();
     font-family: var(--kris-mono);
     font-size: 11px;
     letter-spacing: 0.04em;
-    color: rgba(255, 255, 255, 0.38);
+    color: rgba(255, 255, 255, 0.5);
     border-top: 1px solid rgba(255, 255, 255, 0.05);
   }
 </style>

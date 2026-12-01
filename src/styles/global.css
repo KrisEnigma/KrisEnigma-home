@@ -51,6 +51,36 @@ body[data-persona="pro"] {
     outline-offset: 3px;
     border-radius: 6px;
   }
+
+  /* Skip-link target: focusable for the jump, but no ring on the whole page. */
+  #content:focus { outline: none; }
+}
+
+/* ---------- Skip link ---------- */
+.skip-link {
+  position: fixed;
+  z-index: 100;
+  top: 10px;
+  left: 10px;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: var(--kris-primary);
+  color: var(--kris-ink);
+  font-weight: 700;
+  font-size: 14px;
+  text-decoration: none;
+  transform: translateY(-160%);
+  transition: transform 0.2s var(--ease-out);
+}
+.skip-link:focus { transform: none; }
+
+/* ---------- Page transitions ----------
+   Native cross-document view transitions (Chrome/Edge 126+, Safari 18.2+).
+   Zero JS: browsers without support just navigate normally. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root),
+  ::view-transition-new(root) { animation-duration: 0.35s; }
 }
 
 @layer components {
@@ -709,6 +739,34 @@ body[data-persona="pro"] a.row:hover .row-arrow { color: var(--kris-text); }
   color: rgba(255, 255, 255, 0.8);
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* ---------- Print (recruiters print CVs) ----------
+   Paper gets ink-on-white: no atmosphere, no photos, links spelled out. */
+@media print {
+  @page { margin: 16mm 14mm; }
+  html, body { background: #fff !important; color: #111 !important; }
+  .atmo, .site-header, .skip-link, .p-hero-media, .crossover-wrap, .creator-social,
+  .p-hero-actions, .video-frame, .site-favicon, .row-arrow, .egg, .lang-toggle { display: none !important; }
+  .rise, .logo-rise, .page-section, .reveal-ready .page-section {
+    animation: none !important; transition: none !important; opacity: 1 !important; transform: none !important;
+  }
+  .p-hero { min-height: 0 !important; padding: 0 0 12mm !important; }
+  .sec { padding-top: 10mm !important; break-inside: avoid-page; }
+  .sec-head { position: static !important; }
+  body * {
+    color: #111 !important;
+    -webkit-text-fill-color: #111 !important;
+    text-shadow: none !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+  }
+  .now-company, .logo-enigma, .glass-panel, .now-target, .row::before { background: none !important; }
+  .tl-desc, .row-sub, .proj-tech, .now-since, .tl-period, .sec-index { color: #444 !important; -webkit-text-fill-color: #444 !important; }
+  .chip { border-color: #bbb !important; }
+  a.row[href^="http"]::after { content: " · " attr(href); grid-column: 2; font-size: 10pt; color: #555; }
+  .site-footer { border: 0 !important; background: none !important; }
+  .site-footer-links { display: none !important; }
 }
 
 /* ---------- Motion safety ---------- */
