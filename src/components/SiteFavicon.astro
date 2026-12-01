@@ -1,9 +1,17 @@
 ---
 /**
  * Tiny site favicon for external project links.
- * Uses Google's favicon service; the monogram underneath shows through
- * if the image fails (blocked, offline, unknown host).
+ *
+ * Source order:
+ *   1. A local icon at public/favicons/<host>.(png|svg|ico|webp), if present.
+ *      Use this for sites Google can't resolve (e.g. cronica.krisenigma.com).
+ *   2. Google's favicon service.
+ * The monogram underneath shows through if the image fails, or if Google
+ * answers with its generic 16px placeholder instead of a real icon.
  */
+import { existsSync } from "node:fs";
+import path from "node:path";
+
 interface Props {
   url: string;
   label?: string;
@@ -16,9 +24,19 @@ try {
 } catch {
   host = "";
 }
-const src = host
-  ? `https://www.google.com/s2/favicons?domain=${encodeURIComponent(host)}&sz=64`
-  : "";
+
+let src = "";
+let local = false;
+if (host) {
+  const dir = path.resolve(process.cwd(), "public", "favicons");
+  const file = ["png", "svg", "webp", "ico"].find((ext) => existsSync(path.join(dir, `${host}.${ext}`)));
+  if (file) {
+    src = `/favicons/${host}.${file}`;
+    local = true;
+  } else {
+    src = `https://www.google.com/s2/favicons?domain=${encodeURIComponent(host)}&sz=64`;
+  }
+}
 const mono = (label || host).trim().charAt(0).toUpperCase();
 ---
 
@@ -33,6 +51,7 @@ const mono = (label || host).trim().charAt(0).toUpperCase();
       loading="lazy"
       decoding="async"
       onerror="this.remove()"
+      onload={local ? undefined : "if(this.naturalWidth&&this.naturalWidth<=16)this.remove()"}
     />
   )}
 </span>
