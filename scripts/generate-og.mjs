@@ -36,8 +36,8 @@ const cards = {
     en: { eyebrow: 'Musician · Gamer · Content Creator', title: 'Games and rock since 2005.', sub: 'Tercer Ojo · Psycho Crusher · Crónica · YouTube · Twitch', url: 'krisenigma.com/en/creator' },
   },
   pro: {
-    es: { eyebrow: 'AI Solutions · Full-Stack Dev', title: 'Kris Escobar', sub: 'Customer Support Specialist en ElevenLabs. Proyectos propios en producción.', url: 'krisenigma.com/pro' },
-    en: { eyebrow: 'AI Solutions · Full-Stack Dev', title: 'Kris Escobar', sub: 'Customer Support Specialist at ElevenLabs. My own projects, in production.', url: 'krisenigma.com/en/pro' },
+    es: { eyebrow: 'AI Solutions · Full-Stack Dev', title: 'Kris Escobar', sub: 'Technical Customer Support Specialist en ElevenLabs. Proyectos propios en producción.', url: 'krisenigma.com/pro' },
+    en: { eyebrow: 'AI Solutions · Full-Stack Dev', title: 'Kris Escobar', sub: 'Technical Customer Support Specialist at ElevenLabs. My own projects, in production.', url: 'krisenigma.com/en/pro' },
   },
 };
 

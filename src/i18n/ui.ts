@@ -38,8 +38,8 @@ export const ui = {
 
     // Pro
     'pro.tagline': 'AI Solutions & Technical Support · Full-Stack Developer',
-    'pro.bio': 'Soy desarrollador full-stack. Hoy trabajo como Customer Support Specialist en ElevenLabs, una de las plataformas de voz con IA líderes en el mundo, dentro de un equipo de soporte global de alto volumen. Ahí conozco de primera mano sus APIs, dónde suelen fallar y en qué se complican los clientes. Trabajo con Node.js, React, Next.js, TypeScript, Firebase, Supabase y Cloudflare Workers, y hace años que mantengo software propio en producción.',
-    'pro.role': 'Customer Support Specialist',
+    'pro.bio': 'Soy desarrollador full-stack. Hoy trabajo como Technical Customer Support Specialist en ElevenLabs, una de las plataformas de voz con IA líderes en el mundo, dentro de un equipo de soporte global de alto volumen. Ahí conozco de primera mano sus APIs, dónde suelen fallar y en qué se complican los clientes. Trabajo con Node.js, React, Next.js, TypeScript, Firebase, Supabase y Cloudflare Workers, y hace años que mantengo software propio en producción.',
+    'pro.role': 'Technical Customer Support Specialist',
     'pro.company': 'ElevenLabs',
     'pro.since': 'Desde noviembre 2024',
     'pro.targeting': 'Apuntando a roles de AI Solutions Engineering',
@@ -143,8 +143,8 @@ export const ui = {
 
     // Pro
     'pro.tagline': 'AI Solutions & Technical Support · Full-Stack Developer',
-    'pro.bio': 'I\'m a technical builder with a full-stack background. Right now I work as a Customer Support Specialist at ElevenLabs (one of the world\'s leading AI voice platforms) on a high-volume, global support queue; I know its APIs and their failure modes firsthand, and I know where customers get stuck. When I build, I use Node.js, React, Next.js, TypeScript, Firebase, Supabase and Cloudflare Workers. And I ship. My own software has been running in production for years.',
-    'pro.role': 'Customer Support Specialist',
+    'pro.bio': 'I\'m a technical builder with a full-stack background. Right now I work as a Technical Customer Support Specialist at ElevenLabs (one of the world\'s leading AI voice platforms) on a high-volume, global support queue; I know its APIs and their failure modes firsthand, and I know where customers get stuck. When I build, I use Node.js, React, Next.js, TypeScript, Firebase, Supabase and Cloudflare Workers. And I ship. My own software has been running in production for years.',
+    'pro.role': 'Technical Customer Support Specialist',
     'pro.company': 'ElevenLabs',
     'pro.since': 'Since November 2024',
     'pro.targeting': 'Targeting AI Solutions Engineering roles',

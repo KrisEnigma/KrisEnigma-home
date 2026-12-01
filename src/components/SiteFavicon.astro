@@ -3,7 +3,8 @@
  * Tiny site favicon for external project links.
  *
  * Source order:
- *   1. A local icon at public/favicons/<host>.(png|svg|ico|webp), if present.
+ *   1. A local icon at public/favicons/<host>.(png|svg|ico|webp)
+ *      (GitHub repos: github.com-<repo>), if present.
  *      Use this for sites Google can't resolve (e.g. cronica.krisenigma.com).
  *   2. Google's favicon service.
  * The monogram underneath shows through if the image fails, or if Google
@@ -19,8 +20,13 @@ interface Props {
 }
 const { url, label = "", class: extra = "" } = Astro.props;
 let host = "";
+let key = "";
 try {
-  host = new URL(url).hostname.replace(/^www\./, "");
+  const u = new URL(url);
+  host = u.hostname.replace(/^www\./, "");
+  // GitHub repos share one host, so key them by repo: github.com-<repo>.
+  const repo = host === "github.com" ? u.pathname.split("/")[2] : "";
+  key = repo ? `${host}-${repo}` : host;
 } catch {
   host = "";
 }
@@ -29,9 +35,9 @@ let src = "";
 let local = false;
 if (host) {
   const dir = path.resolve(process.cwd(), "public", "favicons");
-  const file = ["png", "svg", "webp", "ico"].find((ext) => existsSync(path.join(dir, `${host}.${ext}`)));
+  const file = ["png", "svg", "webp", "ico"].find((ext) => existsSync(path.join(dir, `${key}.${ext}`)));
   if (file) {
-    src = `/favicons/${host}.${file}`;
+    src = `/favicons/${key}.${file}`;
     local = true;
   } else {
     src = `https://www.google.com/s2/favicons?domain=${encodeURIComponent(host)}&sz=64`;
