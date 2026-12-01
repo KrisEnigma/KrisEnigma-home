@@ -11,12 +11,14 @@
  *            Defaults to "span".
  *   class  — extra classes (layout/motion hooks)
  */
+import type { HTMLTag } from "astro/types";
+
 interface Props {
   size?: string;
-  as?: string;
+  as?: HTMLTag;
   class?: string;
 }
-const { size = "text-xl", as: Tag = "span", class: extra = "" } = Astro.props;
+const { size = "text-xl", as: Tag = "span", class: extra = "" }: Props = Astro.props;
 ---
 
 <Tag class={`ke-logo font-aerovias font-normal not-italic tracking-normal leading-none whitespace-nowrap ${size} ${extra}`.trim()}>

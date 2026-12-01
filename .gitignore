@@ -50,3 +50,7 @@ wrangler.toml
 
 # Cloudflare Wrangler files
 .wrangler/
+# Local tooling
+.playwright-mcp/
+.vscode/
+.idea/

@@ -9,16 +9,12 @@ export const ui = {
     'nav.pro': 'Profesional',
     'nav.contact': 'Contacto',
     'nav.home': 'Inicio',
-    'nav.back': 'Volver',
 
     // Landing
     'landing.creator.tag': 'Creador, músico, gamer',
-    'landing.creator.name': 'KrisEnigma',
     'landing.creator.subtitle': 'Contenido de videojuegos y música desde 2005',
     'landing.creator.cta': 'Ver proyectos creativos',
     'landing.pro.tag': 'AI Solutions, Full-Stack Dev',
-    'landing.pro.name': 'Kris Escobar',
-    'landing.pro.subtitle': 'AI Solutions, desarrollador full-stack. Proyectos propios en producción.',
     'landing.pro.cta': 'Ver perfil profesional',
     'landing.headline': 'Una señal, dos frecuencias.',
     'landing.support': 'Como KrisEnigma hago música y contenido de videojuegos. Como Kris Escobar me dedico a AI Solutions y al desarrollo full-stack.',
@@ -55,12 +51,7 @@ export const ui = {
     'pro.github.label': 'GitHub',
     'pro.linkedin.label': 'LinkedIn',
     'pro.contact.label': 'Contacto',
-    'pro.project.visit': 'Visitar',
     'pro.years.active': 'años activo',
-    'pro.stack.languages': 'Lenguajes & Frameworks',
-    'pro.stack.ai': 'AI & LLMs',
-    'pro.stack.infra': 'Infraestructura',
-    'pro.stack.tools': 'Herramientas',
 
     // Contact
     'contact.title': 'Contacto',
@@ -77,6 +68,9 @@ export const ui = {
     'contact.success': '¡Gracias por tu mensaje! Te responderé pronto.',
     'contact.error': 'Error al enviar. Inténtalo de nuevo.',
     'contact.required': 'Todos los campos son obligatorios.',
+    'contact.invalid.email': 'Revisa tu email, parece que tiene un error.',
+    'contact.too.fast': 'Eso fue muy rápido. Espera unos segundos e inténtalo de nuevo.',
+    'contact.rate': 'Demasiados mensajes seguidos. Inténtalo en unos minutos.',
     'contact.optgroup.creator': 'Creador',
     'contact.optgroup.pro': 'Profesional',
     'contact.optgroup.general': 'General',
@@ -92,11 +86,27 @@ export const ui = {
     'contact.opt.other': 'Otros',
 
     // Shared
-    'site.name': 'KrisEnigma',
     'footer.rights': 'Todos los derechos reservados.',
     'footer.powered': 'Hecho a mano en Santiago de Chile.',
     'lang.toggle': 'EN',
     'lang.toggle.aria': 'Switch to English',
+
+    // Accessibility
+    'a11y.skip': 'Saltar al contenido',
+
+    // 404
+    'nf.title': 'Señal perdida',
+    'nf.eyebrow': 'Error 404',
+    'nf.lead': 'Esta página no existe, o se movió a otra frecuencia.',
+    'nf.riddle': 'Pista para quien jugó Tercer Ojo: lo que buscas no está aquí, pero el camino de vuelta sí.',
+    'nf.home': 'Volver al inicio',
+    'nf.creator': 'Ver lado creador',
+    'nf.pro': 'Ver lado profesional',
+
+    // Easter egg
+    'egg.title': 'Modo Psycho Crusher',
+    'egg.body': '↑↑↓↓←→←→BA. Ya sabías el código. Escríbeme y cuéntame tu juego favorito.',
+    'egg.close': 'Cerrar',
   },
   en: {
     // Nav
@@ -104,16 +114,12 @@ export const ui = {
     'nav.pro': 'Professional',
     'nav.contact': 'Contact',
     'nav.home': 'Home',
-    'nav.back': 'Back',
 
     // Landing
     'landing.creator.tag': 'Creator, musician, gamer',
-    'landing.creator.name': 'KrisEnigma',
     'landing.creator.subtitle': 'Making gaming content and original music since 2005',
     'landing.creator.cta': 'View creative projects',
     'landing.pro.tag': 'AI Solutions, Full-Stack Dev',
-    'landing.pro.name': 'Kris Escobar',
-    'landing.pro.subtitle': 'AI Solutions, full-stack developer. My own projects, in production.',
     'landing.pro.cta': 'View professional profile',
     'landing.headline': 'One signal, two frequencies.',
     'landing.support': 'As KrisEnigma I make music and gaming content. As Kris Escobar: AI solutions and full-stack development.',
@@ -150,12 +156,7 @@ export const ui = {
     'pro.github.label': 'GitHub',
     'pro.linkedin.label': 'LinkedIn',
     'pro.contact.label': 'Contact',
-    'pro.project.visit': 'Visit',
     'pro.years.active': 'years active',
-    'pro.stack.languages': 'Languages & Frameworks',
-    'pro.stack.ai': 'AI & LLMs',
-    'pro.stack.infra': 'Infrastructure',
-    'pro.stack.tools': 'Dev Tools',
 
     // Contact
     'contact.title': 'Contact',
@@ -172,6 +173,9 @@ export const ui = {
     'contact.success': 'Thanks for your message! I\'ll get back to you soon.',
     'contact.error': 'Error sending. Please try again.',
     'contact.required': 'All fields are required.',
+    'contact.invalid.email': 'Please check your email address.',
+    'contact.too.fast': 'That was quick. Wait a few seconds and try again.',
+    'contact.rate': 'Too many messages in a row. Please try again in a few minutes.',
     'contact.optgroup.creator': 'Creator',
     'contact.optgroup.pro': 'Professional',
     'contact.optgroup.general': 'General',
@@ -187,11 +191,27 @@ export const ui = {
     'contact.opt.other': 'Other',
 
     // Shared
-    'site.name': 'KrisEnigma',
     'footer.rights': 'All rights reserved.',
     'footer.powered': 'Handmade in Santiago, Chile.',
     'lang.toggle': 'ES',
     'lang.toggle.aria': 'Cambiar a Español',
+
+    // Accessibility
+    'a11y.skip': 'Skip to content',
+
+    // 404
+    'nf.title': 'Signal lost',
+    'nf.eyebrow': 'Error 404',
+    'nf.lead': "This page doesn't exist, or it moved to another frequency.",
+    'nf.riddle': "A hint for Tercer Ojo players: what you're looking for isn't here, but the way back is.",
+    'nf.home': 'Back to home',
+    'nf.creator': 'See the creator side',
+    'nf.pro': 'See the professional side',
+
+    // Easter egg
+    'egg.title': 'Psycho Crusher mode',
+    'egg.body': '↑↑↓↓←→←→BA. Of course you knew the code. Write to me and tell me your favorite game.',
+    'egg.close': 'Close',
   }
 } as const;
 

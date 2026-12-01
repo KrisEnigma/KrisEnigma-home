@@ -1,8 +1,28 @@
 /*
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://cdnjs.cloudflare.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.cdnfonts.com https://fonts.googleapis.com https://files.krisenigma.com; img-src 'self' data: https: blob:; font-src 'self' https://fonts.cdnfonts.com https://fonts.gstatic.com; connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://mailer.krisenigma.workers.dev https://gastitos.krisenigma.workers.dev https://vps.krisenigma.com https://*.supabase.co; media-src 'self' https:; frame-src 'self' https://www.youtube.com https://youtube.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
-  X-Frame-Options: DENY
-  X-Content-Type-Options: nosniff
-  Referrer-Policy: strict-origin-when-cross-origin
-  X-XSS-Protection: 1; mode=block
-  Permissions-Policy: geolocation=(), microphone=(), camera=(), payment=(), usb=(), magnetometer=(), gyroscope=()
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://files.krisenigma.com https://fonts.cdnfonts.com https://fonts.googleapis.com; img-src 'self' data: blob: https:; font-src 'self' data: https://files.krisenigma.com https://fonts.cdnfonts.com https://fonts.gstatic.com; connect-src 'self' https://mailer.krisenigma.workers.dev https://www.google-analytics.com https://*.google-analytics.com https://analytics.google.com https://www.googletagmanager.com https://cloudflareinsights.com; frame-src https://www.youtube-nocookie.com https://www.youtube.com; media-src 'self'; manifest-src 'self'; worker-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
   Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Cross-Origin-Opener-Policy: same-origin
+  X-XSS-Protection: 0
+  Permissions-Policy: geolocation=(), microphone=(), camera=(), payment=(), usb=(), magnetometer=(), gyroscope=(), accelerometer=(), browsing-topics=()
+
+# Hashed build output never changes under the same name.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Photos and icons: cache for a week, revalidate after.
+/*.webp
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+/icons/*
+  Cache-Control: public, max-age=604800
+/og/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+# Documents change in place (same file name), so keep them fresh-ish.
+/*.pdf
+  Cache-Control: public, max-age=3600, must-revalidate
+
+/.well-known/*
+  Cache-Control: public, max-age=86400

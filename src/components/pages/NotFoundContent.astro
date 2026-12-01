@@ -1,0 +1,149 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { useTranslations } from "../../i18n/utils";
+
+interface Props {
+  lang: 'es' | 'en';
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const prefix = lang === 'en' ? '/en' : '';
+---
+
+<Layout title={`${t('nf.title')} | KrisEnigma`} description={t('nf.lead')} persona="neutral" noindex>
+  <main class="nf">
+    <div class="nf-scope" aria-hidden="true">
+      <svg viewBox="0 0 600 120" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="nf-g" x1="0" x2="1">
+            <stop offset="0" stop-color="var(--kris-primary)" />
+            <stop offset="1" stop-color="var(--kris-accent)" />
+          </linearGradient>
+        </defs>
+        <path class="nf-wave" d="M0 60 C 25 10, 50 10, 75 60 S 125 110, 150 60 S 200 10, 225 60 S 275 110, 300 60 L 600 60" />
+      </svg>
+    </div>
+
+    <p class="eyebrow rise" style="--d: .1s">{t('nf.eyebrow')}</p>
+    <h1 class="nf-code logo-rise" style="--d: .15s" data-text="404">404</h1>
+    <p class="nf-title rise" style="--d: .35s">{t('nf.title')}</p>
+    <p class="nf-lead rise" style="--d: .45s">{t('nf.lead')}</p>
+    <p class="nf-riddle rise" style="--d: .55s">{t('nf.riddle')}</p>
+
+    <nav class="nf-actions rise" style="--d: .7s" aria-label={t('nav.home')}>
+      <a class="btn btn--solid" href={`${prefix}/`}>{t('nf.home')}</a>
+      <a class="btn btn--glass" href={`${prefix}/creator/`}>{t('nf.creator')}</a>
+      <a class="btn btn--glass" href={`${prefix}/pro/`}>{t('nf.pro')}</a>
+    </nav>
+  </main>
+</Layout>
+
+<style>
+  .nf {
+    flex: 1;
+    width: 100%;
+    max-width: 880px;
+    margin: 0 auto;
+    padding: clamp(120px, 18vh, 200px) var(--gutter) 80px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .nf-scope {
+    width: min(560px, 100%);
+    height: 80px;
+    margin-bottom: 24px;
+    opacity: 0.85;
+  }
+  .nf-scope svg { width: 100%; height: 100%; overflow: visible; }
+  .nf-wave {
+    fill: none;
+    stroke: url(#nf-g);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-dasharray: 900;
+    stroke-dashoffset: 900;
+    filter: drop-shadow(0 0 6px color-mix(in srgb, var(--kris-primary) 60%, transparent));
+    animation: nf-draw 2.4s var(--ease-out) 0.2s forwards, nf-flicker 4s steps(1) 2.6s infinite;
+  }
+  @keyframes nf-draw { to { stroke-dashoffset: 0; } }
+  @keyframes nf-flicker {
+    0%, 92%, 100% { opacity: 1; }
+    94% { opacity: 0.3; }
+    96% { opacity: 0.9; }
+  }
+
+  .nf-code {
+    position: relative;
+    margin: 14px 0 0;
+    font-family: var(--kris-font-title);
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(6rem, 22vw, 12rem);
+    line-height: 0.9;
+    letter-spacing: -0.02em;
+    background: linear-gradient(-45deg, var(--kris-accent), var(--kris-primary));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    padding: 0 0.08em;
+  }
+  /* Chromatic split, like a signal losing sync. */
+  .nf-code::before,
+  .nf-code::after {
+    content: attr(data-text);
+    position: absolute;
+    inset: 0;
+    padding: inherit;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    pointer-events: none;
+    mix-blend-mode: screen;
+    opacity: 0.55;
+  }
+  .nf-code::before { background-color: var(--kris-primary); animation: nf-shift 3.2s steps(1) infinite; }
+  .nf-code::after { background-color: var(--kris-accent); animation: nf-shift 3.2s steps(1) 0.15s infinite reverse; }
+  @keyframes nf-shift {
+    0%, 86%, 100% { transform: none; clip-path: inset(0 0 0 0); }
+    88% { transform: translate(-5px, 2px); clip-path: inset(18% 0 52% 0); }
+    90% { transform: translate(4px, -2px); clip-path: inset(60% 0 12% 0); }
+    92% { transform: translate(-3px, 0); clip-path: inset(36% 0 40% 0); }
+  }
+
+  .nf-title {
+    margin: 18px 0 0;
+    font-family: var(--kris-font-title);
+    font-style: italic;
+    font-size: clamp(1.6rem, 3.4vw, 2.4rem);
+    line-height: 1.15;
+  }
+  .nf-lead {
+    margin: 12px 0 0;
+    max-width: 32em;
+    font-size: clamp(16px, 1.4vw, 18px);
+    color: var(--kris-muted);
+  }
+  .nf-riddle {
+    margin: 22px 0 0;
+    max-width: 34em;
+    font-family: var(--kris-mono);
+    font-size: 12px;
+    letter-spacing: 0.02em;
+    color: rgba(255, 255, 255, 0.5);
+  }
+  .nf-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 36px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .nf-wave { stroke-dashoffset: 0; animation: none; }
+    .nf-code::before, .nf-code::after { animation: none; }
+  }
+</style>

@@ -5,6 +5,7 @@ import SiteFooter from "../SiteFooter.astro";
 import SiteFavicon from "../SiteFavicon.astro";
 import Logo from "../Logo.astro";
 import { useTranslations } from "../../i18n/utils";
+import { CONTACT_EMAIL, SITE_URL, social } from "../../data/person";
 
 interface Props {
   lang: 'es' | 'en';
@@ -70,11 +71,47 @@ const crosslinkArrow = lang === 'en'
 
 const videoLabel = lang === 'en' ? "Featured video" : "Video destacado";
 const verifiedLabel = lang === 'en' ? "Verified creator" : "Creador verificado";
+const playLabel = lang === 'en' ? "Play" : "Reproducir";
 ---
 
-<Layout title={layoutTitle} description={layoutDesc} persona="creator">
+<Layout
+  title={layoutTitle}
+  description={layoutDesc}
+  persona="creator"
+  type="profile"
+  image={`/og/creator-${lang}.jpg`}
+  imageAlt={layoutTitle}
+  jsonLd={[
+    {
+      "@type": "ProfilePage",
+      "@id": `${SITE_URL}${prefix}/creator/#page`,
+      url: `${SITE_URL}${prefix}/creator/`,
+      name: layoutTitle,
+      inLanguage: lang,
+      mainEntity: { "@id": `${SITE_URL}/#person` },
+    },
+    {
+      "@type": "MusicGroup",
+      name: "Psycho Crusher",
+      url: "https://psycho-crusher.com",
+      genre: lang === 'en' ? "Video game rock" : "Rock de videojuegos",
+      foundingDate: "2010",
+      member: { "@id": `${SITE_URL}/#person` },
+    },
+    {
+      "@type": "VideoGame",
+      name: "Tercer Ojo",
+      url: "https://tercerojo.net",
+      genre: "Puzzle",
+      gamePlatform: "Web browser",
+      dateCreated: "2006",
+      author: { "@id": `${SITE_URL}/#person` },
+    },
+  ]}
+>
   <!-- Hero -->
-  <header class="p-hero creator-hero">
+  <main class="creator-main">
+  <section class="p-hero creator-hero">
     <div class="p-hero-media" style="--focal: 62% 28%; --focal-m: 60% 22%;">
       <img src="/kriswave.webp" alt="" loading="eager" fetchpriority="high" width="1440" height="960" />
     </div>
@@ -90,28 +127,28 @@ const verifiedLabel = lang === 'en' ? "Verified creator" : "Creador verificado";
         <p class="p-hero-support rise" style="--d: .5s">{t('landing.creator.subtitle')}</p>
 
         <div class="p-hero-actions rise" style="--d: .65s">
-          <a href="/mediakit.pdf" class="btn btn--solid" data-track="cta_click" data-label="creator_mediakit">
+          <a href="/mediakit.pdf" target="_blank" rel="noopener" type="application/pdf" class="btn btn--solid" data-track="cta_click" data-label="creator_mediakit">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>
             {t('creator.mediakit.label')}
           </a>
-          <a href={`${prefix}/contact`} class="btn btn--glass" data-track="cta_click" data-label="creator_contact">{t('creator.contact.label')}</a>
+          <a href={`${prefix}/contact/`} class="btn btn--glass" data-track="cta_click" data-label="creator_contact">{t('creator.contact.label')}</a>
         </div>
 
         <div class="creator-social rise" style="--d: .8s">
-          <SocialButton href="mailto:contacto@krisenigma.com" ariaLabel="Mail"><path d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/><path d="M3 7l9 6 9-6"/></SocialButton>
-          <SocialButton href="https://youtube.com/KrisEnigma" ariaLabel="YouTube"><rect x="3" y="5" width="18" height="14" rx="4"/><path d="M10 9l5 3-5 3z"/></SocialButton>
-          <SocialButton href="https://tiktok.com/@KrisEnigma" ariaLabel="TikTok"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></SocialButton>
-          <SocialButton href="https://instagram.com/KrisEnigma" ariaLabel="Instagram"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="12" cy="12" r="3"/><line x1="16.5" y1="7.5" x2="16.5" y2="7.501"/></SocialButton>
-          <SocialButton href="https://x.com/KrisEnigma" ariaLabel="X"><path d="M4 4l11.733 16h4.267L8.267 4z"/><path d="M4 20l6.768-6.768m2.46-2.46L20 4"/></SocialButton>
-          <SocialButton href="https://twitch.tv/KrisEnigma" ariaLabel="Twitch"><path d="M4 5v11a1 1 0 0 0 1 1h2v4l4-4h5.584c.266 0 .52-.105.707-.293l2.415-2.414c.187-.188.293-.442.293-.708V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1z"/><line x1="16" y1="8" x2="16" y2="12"/><line x1="12" y1="8" x2="12" y2="12"/></SocialButton>
-          <SocialButton href="https://open.spotify.com/artist/58QiArKYlCuEDMRBimZ48G" ariaLabel="Spotify"><circle cx="12" cy="12" r="9"/><path d="M8 11.973c2.5-1.473 5.5-.973 7.5.527M9 15c1.5-1 4-1 5 .5M7 9c2-1 6-2 10 .5"/></SocialButton>
-          <SocialButton href="https://dsc.gg/krisenigma" ariaLabel="Discord"><circle cx="9" cy="12" r="1"/><circle cx="15" cy="12" r="1"/><path d="M7.5 7.5c3.5-1 5.5-1 9 0M7 16.5c3.5 1 6.5 1 10 0"/><path d="M15.5 17c0 1 1.5 3 2 3c1.5 0 2.833-1.667 3.5-3c.667-1.667.5-5.833-1.5-11.5c-1.457-1.015-3-1.34-4.5-1.5l-1 2.5"/><path d="M8.5 17c0 1-1.356 3-1.832 3c-1.429 0-2.698-1.667-3.333-3c-.635-1.667-.476-5.833 1.428-11.5c1.388-1.015 2.782-1.34 4.237-1.5l1 2.5"/></SocialButton>
+          <SocialButton href={`mailto:${CONTACT_EMAIL}`} ariaLabel="Mail"><path d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/><path d="M3 7l9 6 9-6"/></SocialButton>
+          <SocialButton href={social.youtube} ariaLabel="YouTube"><rect x="3" y="5" width="18" height="14" rx="4"/><path d="M10 9l5 3-5 3z"/></SocialButton>
+          <SocialButton href={social.tiktok} ariaLabel="TikTok"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></SocialButton>
+          <SocialButton href={social.instagram} ariaLabel="Instagram"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="12" cy="12" r="3"/><line x1="16.5" y1="7.5" x2="16.5" y2="7.501"/></SocialButton>
+          <SocialButton href={social.x} ariaLabel="X"><path d="M4 4l11.733 16h4.267L8.267 4z"/><path d="M4 20l6.768-6.768m2.46-2.46L20 4"/></SocialButton>
+          <SocialButton href={social.twitch} ariaLabel="Twitch"><path d="M4 5v11a1 1 0 0 0 1 1h2v4l4-4h5.584c.266 0 .52-.105.707-.293l2.415-2.414c.187-.188.293-.442.293-.708V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1z"/><line x1="16" y1="8" x2="16" y2="12"/><line x1="12" y1="8" x2="12" y2="12"/></SocialButton>
+          <SocialButton href={social.spotify} ariaLabel="Spotify"><circle cx="12" cy="12" r="9"/><path d="M8 11.973c2.5-1.473 5.5-.973 7.5.527M9 15c1.5-1 4-1 5 .5M7 9c2-1 6-2 10 .5"/></SocialButton>
+          <SocialButton href={social.discord} ariaLabel="Discord"><circle cx="9" cy="12" r="1"/><circle cx="15" cy="12" r="1"/><path d="M7.5 7.5c3.5-1 5.5-1 9 0M7 16.5c3.5 1 6.5 1 10 0"/><path d="M15.5 17c0 1 1.5 3 2 3c1.5 0 2.833-1.667 3.5-3c.667-1.667.5-5.833-1.5-11.5c-1.457-1.015-3-1.34-4.5-1.5l-1 2.5"/><path d="M8.5 17c0 1-1.356 3-1.832 3c-1.429 0-2.698-1.667-3.333-3c-.635-1.667-.476-5.833 1.428-11.5c1.388-1.015 2.782-1.34 4.237-1.5l1 2.5"/></SocialButton>
         </div>
       </div>
     </div>
-  </header>
+  </section>
 
-  <main class="creator-main">
+  
     <!-- Bio -->
     <section class="sec page-section">
       <div class="sec-head">
@@ -174,9 +211,17 @@ const verifiedLabel = lang === 'en' ? "Verified creator" : "Creador verificado";
         <span class="sec-index">04</span>
         <h2 class="sec-title">{videoLabel}</h2>
       </div>
-      <div id="youtube-container" class="video-frame" role="button" tabindex="0" aria-label={`${videoLabel} — YouTube`}>
+      <div id="youtube-container" class="video-frame" role="button" tabindex="0" aria-label={`${playLabel}: ${videoLabel} (YouTube)`}>
         <div id="youtube-thumbnail" class="video-thumb">
-          <img src={`https://img.youtube.com/vi/${YOUTUBE_VIDEO_ID}/maxresdefault.jpg`} alt="" loading="lazy" />
+          <img
+            src={`https://i.ytimg.com/vi/${YOUTUBE_VIDEO_ID}/maxresdefault.jpg`}
+            alt=""
+            width="1280"
+            height="720"
+            loading="lazy"
+            decoding="async"
+            onerror={`this.onerror=null;this.src='https://i.ytimg.com/vi/${YOUTUBE_VIDEO_ID}/hqdefault.jpg'`}
+          />
           <span class="video-play" aria-hidden="true">
             <svg viewBox="0 0 24 24"><path fill="currentColor" d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>
           </span>
@@ -187,8 +232,8 @@ const verifiedLabel = lang === 'en' ? "Verified creator" : "Creador verificado";
 
     <!-- Crossover -->
     <div class="crossover-wrap page-section">
-      <a href={`${prefix}/pro`} class="crossover crossover--to-pro" style="--focal: 50% 30%;" data-track="cta_click" data-label="creator_to_pro">
-        <img src="/kriscode.webp" alt="" loading="lazy" />
+      <a href={`${prefix}/pro/`} class="crossover crossover--to-pro" style="--focal: 50% 30%;" data-track="cta_click" data-label="creator_to_pro">
+        <img src="/kriscode.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async" />
         <span class="crossover-kicker">Kris Escobar · {t('nav.pro')}</span>
         <span class="crossover-title">{crosslinkText}</span>
         <span class="crossover-cta">
@@ -210,32 +255,49 @@ const verifiedLabel = lang === 'en' ? "Verified creator" : "Creador verificado";
 </Layout>
 
 <script is:inline define:vars={{ YOUTUBE_VIDEO_ID }}>
-  const container = document.getElementById('youtube-container');
-  const thumb = document.getElementById('youtube-thumbnail');
-  const iframeWrap = document.getElementById('youtube-iframe-container');
-  let loaded = false;
+  // Click-to-play facade: nothing from YouTube (≈1 MB of JS, cookies) loads
+  // until the visitor actually asks for the video.
+  (function () {
+    var container = document.getElementById('youtube-container');
+    var thumb = document.getElementById('youtube-thumbnail');
+    var iframeWrap = document.getElementById('youtube-iframe-container');
+    if (!container || !thumb || !iframeWrap) return;
+    var loaded = false;
 
-  function loadVideo() {
-    if (loaded) return;
-    loaded = true;
-    const iframe = document.createElement('iframe');
-    iframe.src = `https://www.youtube.com/embed/${YOUTUBE_VIDEO_ID}?rel=0`;
-    iframe.title = 'YouTube video player';
-    iframe.allow = 'accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
-    iframe.allowFullscreen = true;
-    iframeWrap.appendChild(iframe);
-    const show = () => { thumb.style.display = 'none'; iframeWrap.classList.remove('hidden'); };
-    const t = setTimeout(show, 1000);
-    iframe.onload = () => { clearTimeout(t); show(); };
-  }
+    function loadVideo() {
+      if (loaded) return;
+      loaded = true;
+      var iframe = document.createElement('iframe');
+      iframe.src = 'https://www.youtube-nocookie.com/embed/' + YOUTUBE_VIDEO_ID + '?autoplay=1&rel=0&playsinline=1';
+      iframe.title = container.getAttribute('aria-label') || 'YouTube';
+      iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+      iframe.allowFullscreen = true;
+      iframeWrap.appendChild(iframe);
+      thumb.style.display = 'none';
+      iframeWrap.classList.remove('hidden');
+      container.removeAttribute('role');
+      container.removeAttribute('tabindex');
+      container.style.cursor = 'default';
+      iframe.focus();
+    }
 
-  container.addEventListener('click', loadVideo);
-  container.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); loadVideo(); } });
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(entries => {
-      entries.forEach(e => { if (e.isIntersecting && e.intersectionRatio > 0.3) { loadVideo(); } });
-    }, { threshold: 0.3, rootMargin: '100px' }).observe(container);
-  }
+    container.addEventListener('click', loadVideo);
+    container.addEventListener('keydown', function (e) {
+      if (!loaded && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); loadVideo(); }
+    });
+    // Warm up the connection when the video scrolls near, without loading it.
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        if (!entries[0].isIntersecting) return;
+        io.disconnect();
+        ['https://www.youtube-nocookie.com', 'https://i.ytimg.com'].forEach(function (h) {
+          var l = document.createElement('link'); l.rel = 'preconnect'; l.href = h; document.head.appendChild(l);
+        });
+      }, { rootMargin: '400px' });
+      io.observe(container);
+    }
+  })();
 </script>
 
 <style>
@@ -302,7 +364,6 @@ const verifiedLabel = lang === 'en' ? "Verified creator" : "Creador verificado";
   .video-frame {
     position: relative;
     aspect-ratio: 16 / 9;
-    min-height: 220px;
     border-radius: var(--kris-radius);
     overflow: hidden;
     cursor: pointer;

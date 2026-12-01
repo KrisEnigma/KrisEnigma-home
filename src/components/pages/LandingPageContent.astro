@@ -3,6 +3,7 @@ import Layout from "../../layouts/Layout.astro";
 import { useTranslations } from "../../i18n/utils";
 import "../../styles/landing.css";
 import Logo from "../Logo.astro";
+import { social } from "../../data/person";
 
 interface Props {
   lang: 'es' | 'en';
@@ -14,7 +15,8 @@ const buildYear = new Date().getFullYear();
 ---
 
 <Layout
-  title="KrisEnigma"
+  title="KrisEnigma · Kris Escobar"
+  image={`/og/landing-${lang}.jpg`}
   description={lang === 'en'
     ? "Musician, Gamer and Content Creator. AI Solutions and Full-Stack Developer"
     : "Músico, Gamer y Creador de Contenido. AI Solutions y Full-Stack Developer"}
@@ -23,8 +25,8 @@ const buildYear = new Date().getFullYear();
 >
   <div class="fork" data-fork data-focus="none">
     <div class="fork-stage" aria-hidden="true">
-      <div class="fork-photo fork-photo--creator"><img src="/kriswave.webp" alt="" loading="eager" fetchpriority="high" /></div>
-      <div class="fork-photo fork-photo--pro"><img src="/kriscode.webp" alt="" loading="eager" /></div>
+      <div class="fork-photo fork-photo--creator"><img src="/kriswave.webp" alt="" width="1440" height="960" loading="eager" fetchpriority="high" decoding="async" /></div>
+      <div class="fork-photo fork-photo--pro"><img src="/kriscode.webp" alt="" width="1536" height="1024" loading="eager" decoding="async" /></div>
       <div class="fork-hush"></div>
     </div>
 
@@ -37,7 +39,7 @@ const buildYear = new Date().getFullYear();
       <p class="fork-support rise" style="--d: .6s">{t('landing.support')}</p>
 
       <nav class="fork-paths rise" style="--d: .78s" aria-label={t('landing.choose')}>
-        <a href={`${prefix}/creator`} class="path path--creator" data-path="creator" aria-label={t('landing.creator.cta')} data-track="cta_click" data-label="panel_creator">
+        <a href={`${prefix}/creator/`} class="path path--creator" data-path="creator" aria-label={t('landing.creator.cta')} data-track="cta_click" data-label="panel_creator">
           <span class="path-arrow" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
           </span>
@@ -47,7 +49,7 @@ const buildYear = new Date().getFullYear();
             <span class="path-meta">{t('landing.creator.tag')}</span>
           </span>
         </a>
-        <a href={`${prefix}/pro`} class="path path--pro" data-path="pro" aria-label={t('landing.pro.cta')} data-track="cta_click" data-label="panel_pro">
+        <a href={`${prefix}/pro/`} class="path path--pro" data-path="pro" aria-label={t('landing.pro.cta')} data-track="cta_click" data-label="panel_pro">
           <span class="path-text">
             <span class="path-label">{t('nav.pro')}</span>
             <span class="path-name">Kris Escobar</span>
@@ -62,11 +64,11 @@ const buildYear = new Date().getFullYear();
 
     <footer class="fork-foot rise" style="--d: 1s">
       <span>© <span data-year>{buildYear}</span> KrisEnigma</span>
-      <nav class="fork-foot-links" aria-label="Social">
-        <a href="https://youtube.com/KrisEnigma" target="_blank" rel="noopener noreferrer">YouTube</a>
-        <a href="https://open.spotify.com/artist/58QiArKYlCuEDMRBimZ48G" target="_blank" rel="noopener noreferrer">Spotify</a>
-        <a href="https://github.com/KrisEnigma" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://linkedin.com/in/krisescobar" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <nav class="fork-foot-links" aria-label={lang === "en" ? "Social" : "Redes"}>
+        <a href={social.youtube} target="_blank" rel="noopener noreferrer">YouTube</a>
+        <a href={social.spotify} target="_blank" rel="noopener noreferrer">Spotify</a>
+        <a href={social.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href={social.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
       </nav>
     </footer>
   </div>

@@ -2,7 +2,11 @@
 import { getLangFromUrl, getAlternatePath, useTranslations } from '../i18n/utils';
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
-const alternatePath = getAlternatePath(lang, Astro.url.pathname);
+// Error pages have no translated twin at the same URL: send the toggle home.
+const isErrorPage = /\/404(\.html)?\/?$/.test(Astro.url.pathname);
+const alternatePath = isErrorPage
+  ? (lang === 'es' ? '/en/' : '/')
+  : getAlternatePath(lang, Astro.url.pathname);
 const alternateLang = lang === 'es' ? 'en' : 'es';
 ---
 
@@ -11,10 +15,12 @@ const alternateLang = lang === 'es' ? 'en' : 'es';
   class="lang-toggle"
   aria-label={t('lang.toggle.aria')}
   title={t('lang.toggle.aria')}
+  hreflang={alternateLang}
+  lang={alternateLang}
   data-lang={alternateLang}
-  onclick={`localStorage.setItem('ke-lang', '${alternateLang}'); if(typeof gtag !== 'undefined') gtag('event', 'lang_toggle', { event_category: 'Navigation', event_label: '${alternateLang}' });`}
+  onclick={`try{localStorage.setItem('ke-lang-pref','${alternateLang}')}catch(e){} if(typeof gtag==='function') gtag('event','lang_toggle',{event_category:'Navigation',event_label:'${alternateLang}'});`}
 >
-  <span class="lang-current">{lang.toUpperCase()}</span>
+  <span class="lang-current" lang={lang}>{lang.toUpperCase()}</span>
   <span class="lang-sep" aria-hidden="true">/</span>
   <span class="lang-next">{t('lang.toggle')}</span>
 </a>

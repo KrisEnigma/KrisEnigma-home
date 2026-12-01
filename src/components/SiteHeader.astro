@@ -28,10 +28,10 @@ const links = [
       </a>
     )}
 
-    <nav class="site-nav" aria-label="Main">
+    <nav class="site-nav" aria-label={lang === "en" ? "Main" : "Principal"}>
       {(variant === "full" ? links : links.filter((l) => l.slug === "contact")).map((l) => (
         <a
-          href={`${prefix}/${l.slug}`}
+          href={`${prefix}/${l.slug}/`}
           class:list={["site-nav-link", `tone-${l.tone}`, { "is-active": isActive(l.slug) }]}
           aria-current={isActive(l.slug) ? "page" : undefined}
         >
